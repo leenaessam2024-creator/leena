@@ -1,229 +1,73 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مساق الموارد المفتوحة والمشاع | لينا عصام عبدالرحمن</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #0f766e;
-            --primary-dark: #115e59;
-            --green: #16a34a;
-            --amber: #d97706;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Tajawal', sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-
-        .edit-bar {
-            background: #0f172a;
-            color: #fff;
-            padding: 0.75rem 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .status { font-size: 0.9rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
-        .badge { padding: 0.2rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.8rem; }
-        .badge-editable { background: var(--green); color: #fff; }
-        .badge-by { background: var(--amber); color: #fff; }
-
-        .btn-sm {
-            border: none;
-            padding: 0.45rem 1rem;
-            border-radius: 6px;
-            font-family: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-        .btn-toggle { background: #f59e0b; color: #0f172a; }
-        .btn-save { background: var(--green); color: #fff; display: none; }
-
-        header {
-            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-            color: #fff;
-            padding: 3.5rem 1.5rem;
-            text-align: center;
-        }
-        header h1 { font-size: 2.2rem; margin-bottom: 0.5rem; }
-        header p { max-width: 680px; margin: 0 auto; opacity: 0.95; }
-        .author-pill {
-            display: inline-block;
-            margin-top: 1.2rem;
-            background: rgba(255, 255, 255, 0.15);
-            padding: 0.45rem 1.2rem;
-            border-radius: 999px;
-            font-size: 0.9rem;
-        }
-
-        .container { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-
-        .attribution-box {
-            background: #fffbeb;
-            border: 2px solid var(--amber);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-        .attribution-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-        .attribution-box h2 { color: #92400e; font-size: 1.25rem; }
-        .citation-text {
-            background: #ffffff;
-            border: 1px dashed #d97706;
-            padding: 0.9rem 1rem;
-            border-radius: 8px;
-            font-size: 0.95rem;
-            color: #1e293b;
-            margin: 0.75rem 0 1rem;
-        }
-        .btn-copy {
-            background: #92400e;
-            color: #fff;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-family: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.85rem;
-        }
-
-        .card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1.25rem;
-        }
-        .card h2 { color: var(--primary-dark); margin-bottom: 0.5rem; font-size: 1.3rem; }
-
-        .is-editing [data-editable] {
-            outline: 2px dashed #f59e0b;
-            background: #fffbeb;
-            padding: 0.25rem 0.5rem;
-            border-radius: 4px;
-        }
-
-        footer {
-            background: #0f172a;
-            color: #cbd5e1;
-            text-align: center;
-            padding: 2rem 1.5rem;
-            font-size: 0.9rem;
-        }
-        footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الوصول الشامل | لينا عصام عبدالرحمن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Cairo',sans-serif;background:#e9f4fd;color:#0f3a5a}
+.top{display:flex;gap:8px;padding:10px;background:#fff;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:20}
+.top button{border:1px solid #d6ecff;background:#f0f8ff;padding:8px 14px;border-radius:22px;font-family:'Cairo';font-weight:800;color:#0a5a9a;cursor:pointer}
+.top button.active{background:#0288d1;color:#fff}
+.toolbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;background:#fff;flex-wrap:wrap;border-top:1px solid #eee}
+.toolbar button{background:#0288d1;color:#fff;border:none;padding:9px 18px;border-radius:22px;font-weight:900;cursor:pointer;font-family:'Cairo'}
+.toolbar .light{background:#eef7ff;color:#0a5a9a;border:1px solid #cce}
+.card{max-width:500px;margin:14px auto;background:#fff;border-radius:26px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.07);text-align:center}
+.logo{width:148px;height:148px;border-radius:50%;border:6px solid #00b0ff;object-fit:cover;display:block;margin:auto}
+.uni{color:#0288d1;font-weight:900;margin:10px 0 4px}
+.dean{background:#e9f4fd;padding:7px 14px;border-radius:20px;display:inline-block;font-weight:800;font-size:14px}
+.box{background:#f7fcff;border:1px solid #dceeff;border-radius:18px;padding:16px;margin-top:12px;text-align:center}
+h1{font-size:30px;line-height:1.35}
+h2{font-size:26px;margin-bottom:8px}
+p{line-height:1.8;font-size:16px}
+.name{font-size:21px;font-weight:900}
+.start{background:#0288d1;color:#fff;border:none;padding:14px 24px;border-radius:30px;font-size:18px;font-weight:900;cursor:pointer;margin-top:16px;width:100%;font-family:'Cairo'}
+.slide{display:none}.slide.active{display:block}
+.code{background:#0a0f1e;color:#7ee787;text-align:left;direction:ltr;border-radius:12px;padding:14px;margin-top:12px;font-family:monospace;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:14px;font-size:12px;color:#777}
+</style>
 </head>
 <body>
-
-<div class="edit-bar">
-    <div class="status">
-        <span class="badge badge-editable">✅ قابل للتعديل</span>
-        <span class="badge badge-by">🔒 حفظ حقوق المؤلفة (BY)</span>
-        <span>رخصة: <strong>CC BY 4.0</strong></span>
-    </div>
-    <div>
-        <button class="btn-sm btn-toggle" id="toggleEditBtn" onclick="toggleEdit()">✏️ تفعيل التعديل المباشر</button>
-        <button class="btn-sm btn-save" id="downloadBtn" onclick="downloadPage()">💾 تنزيل النسخة المعدلة</button>
-    </div>
+<div class="top">
+<button class="active" onclick="go(0)">🏠 البداية</button>
+<button onclick="go(1)">1 وضوح البنية</button>
+<button onclick="go(2)">2 التباين</button>
+<button onclick="go(3)">3 البدائل النصية</button>
+<button onclick="go(4)">4 سهولة الاستخدام</button>
 </div>
+<div class="toolbar">
+<button>👥 الغرف</button>
+<button>📋 لوحة الإجابات</button>
+<button class="light" onclick="zoom(-1)">A-</button><b id="z">100%</b><button class="light" onclick="zoom(1)">A+</button>
+<button class="light">🛠️ أدوات فحص</button>
+</div>
+<main>
+<section class="slide active"><div class="card">
+<img class="logo" src="https://upload.wikimedia.org/wikipedia/ar/5/5f/Al-Quds_Open_University_logo.png" alt="شعار جامعة القدس المفتوحة">
+<div class="uni">جامعة القدس المفتوحة</div>
+<span class="dean">🎓 عمادة الدراسات العليا</span>
+<div class="box"><b>برنامج الماجستير: الموارد التعليمية المفتوحة</b><h1>الوصول الشامل وجودة تجربة المستخدم</h1></div>
+<div class="box">👥 <b>إعداد الطالبة:</b><br><span class="name">لينا عصام عبدالرحمن</span></div>
+<div class="box">🎓 <b>إشراف الدكتور:</b><br><span class="name">د. محمود حوامدة</span></div>
+<button class="start" onclick="go(1)">▶ ابدأ العرض التقديمي</button>
+<p style="font-size:12px;margin-top:10px;color:#888">مرخص CC BY 4.0 - لينا عصام عبدالرحمن | 2026</p>
+</div></section>
 
-<header>
-    <h1 data-editable>مساق الموارد المفتوحة والمشاع</h1>
-    <p data-editable>مورد تعليمي مفتوح قابل للتعديل والتطوير، مع الالتزام الكامل بنسب العمل إلى مؤلفته الأصلية.</p>
-    <div class="author-pill">إعداد: لينا عصام عبدالرحمن • ماجستير تكنولوجيا التعليم والتعلم الإلكتروني • جامعة القدس المفتوحة</div>
-</header>
+<section class="slide"><div class="card"><h2>1 - وضوح البنية</h2><p>من العام إلى الخاص، كل شريحة لها عنوان واضح وهدف واحد فقط.</p><div class="box" style="text-align:right">✅ عنوان واضح<br>✅ ترتيب منطقي<br>✅ تنقل سريع من الأزرار فوق</div><button class="start" onclick="go(2)">التالي ➜</button></div></section>
 
-<main class="container">
-    <!-- قسم محمي لحفظ حقوق صاحبة العمل -->
-    <section class="attribution-box">
-        <div class="attribution-header">
-            <h2>🔒 حقوق صاحبة العمل الأصلي وشروط التعديل (CC BY 4.0)</h2>
-            <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank">
-                <img src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="CC BY 4.0">
-            </a>
-        </div>
-        <p style="font-size: 0.95rem; color: #334155;">
-            يسمح لك بالتعديل والترجمة وإعادة الاستخدام بحرية، <strong>بشرط الحفاظ على الحق الأدبي لصاحبة العمل الأصلي</strong> وذكر المصدر وتوضيح التعديلات التي أجريتها باستخدام الصيغة التالية:
-        </p>
-        <div class="citation-text" id="citationText">
-            «مساق الموارد المفتوحة والمشاع» من إعداد لينا عصام عبدالرحمن (طالبة ماجستير تكنولوجيا التعليم والتعلم الإلكتروني - جامعة القدس المفتوحة)، مرخص بموجب رخصة المشاع الإبداعي: نسب المصنف 4.0 دولي (CC BY 4.0).
-        </div>
-        <button class="btn-copy" onclick="copyAttribution()" id="copyBtn">📋 نسخ صيغة الإسناد</button>
-    </section>
+<section class="slide"><div class="card"><h2>2 - التباين</h2><p>نص غامق على خلفية فاتحة = قراءة مريحة للجميع.</p><div style="background:#0288d1;color:#fff;padding:16px;border-radius:14px;margin-top:12px;font-weight:900">مثال تباين عالي ✅ واضح</div><div style="background:#eee;color:#aaa;padding:16px;border-radius:14px;margin-top:8px">مثال تباين ضعيف ❌ صعب</div><button class="start" onclick="go(3)">التالي ➜</button></div></section>
 
-    <div class="card">
-        <h2 data-editable>الوحدة 1: مدخل إلى الموارد المفتوحة والمشاع</h2>
-        <p data-editable>مفهوم المشاع المعرفي، نشأة الموارد التعليمية المفتوحة (OER)، وكيف توازن الرخص المفتوحة بين حرية التعديل وحفظ حقوق المؤلف.</p>
-    </div>
+<section class="slide"><div class="card"><h2>3 - البدائل النصية</h2><p>كل صورة لها وصف alt، حتى قارئ الشاشة يقرأها.</p><div class="code">&lt;img src="logo.png"<br>&nbsp;&nbsp;alt="شعار جامعة القدس المفتوحة"&gt;</div><button class="start" onclick="go(4)">التالي ➜</button></div></section>
 
-    <div class="card">
-        <h2 data-editable>الوحدة 2: رخص المشاع الإبداعي ونسب المصنف (BY)</h2>
-        <p data-editable>شرح عملي لشرط نسب المصنف (Attribution) باعتباره الركيزة الأساسية في جميع رخص المشاع الإبداعي لحماية الحق الأدبي للمؤلف.</p>
-    </div>
-
-    <div class="card">
-        <h2 data-editable>الوحدة 3: التعديل المسؤول والتوثيق على GitHub</h2>
-        <p data-editable>تطبيق عملي لنسخ المستودع (Fork)، تعديل المحتوى، وتوثيق التغييرات مع الإبقاء على إسناد العمل لصاحبته الأصلية.</p>
-    </div>
+<section class="slide"><div class="card"><h2>4 - سهولة الاستخدام</h2><p>أزرار كبيرة، تنقل بالكيبورد، تكبير خط، بدون حركات مزعجة.</p><div class="box" style="text-align:right">⌨️ جرب الأسهم ← →<br>👆 جرب اللمس من الجوال<br>🔍 جرب زر A+ فوق</div><button class="start" onclick="go(0)">↩ الرجوع للبداية</button></div></section>
 </main>
-
-<footer>
-    <p><strong>إعداد:</strong> لينا عصام عبدالرحمن — ماجستير تكنولوجيا التعليم والتعلم الإلكتروني | جامعة القدس المفتوحة © 2026</p>
-    <p style="margin-top: 0.4rem;">
-        مرخص بموجب <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank">رخصة المشاع الإبداعي: نسب المصنف 4.0 دولي (CC BY 4.0)</a> — قابل للتعديل مع حفظ حقوق المؤلفة.
-    </p>
-</footer>
-
+<footer>من إعداد: لينا عصام عبدالرحمن | ماجستير تكنولوجيا التعليم - جامعة القدس المفتوحة | CC BY 4.0</footer>
 <script>
-    let editing = false;
-    function toggleEdit() {
-        editing = !editing;
-        document.body.classList.toggle('is-editing', editing);
-        document.querySelectorAll('[data-editable]').forEach(el => {
-            el.contentEditable = editing;
-        });
-        document.getElementById('toggleEditBtn').textContent = editing ? '✅ إنهاء التعديل' : '✏️ تفعيل التعديل المباشر';
-        document.getElementById('downloadBtn').style.display = editing ? 'inline-block' : 'none';
-    }
-
-    function downloadPage() {
-        toggleEdit();
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = 'index.html';
-        link.click();
-    }
-
-    function copyAttribution() {
-        const text = document.getElementById('citationText').innerText;
-        navigator.clipboard.writeText(text).then(() => {
-            const btn = document.getElementById('copyBtn');
-            btn.textContent = '✅ تم نسخ صيغة الإسناد';
-            setTimeout(() => btn.textContent = '📋 نسخ صيغة الإسناد', 2000);
-        });
-    }
+let cur=0,slides=document.querySelectorAll('.slide'),btns=document.querySelectorAll('.top button'),sz=100;
+function go(n){cur=n;slides.forEach(s=>s.classList.remove('active'));slides[n].classList.add('active');btns.forEach(b=>b.classList.remove('active'));if(btns[n])btns[n].classList.add('active');window.scrollTo(0,0)}
+function zoom(d){sz+=d*10;document.body.style.fontSize=sz/100*16+'px';document.getElementById('z').textContent=sz+'%'}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(Math.min(cur+1,slides.length-1));if(e.key==='ArrowRight')go(Math.max(cur-1,0))});
 </script>
-
 </body>
 </html>
