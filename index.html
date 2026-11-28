@@ -3,71 +3,294 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الوصول الشامل | لينا عصام عبدالرحمن</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<title>الوصول الشامل وجودة تجربة المستخدم | لينا عصام عبدالرحمن</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}body{font-family:'Cairo',sans-serif;background:#e9f4fd;color:#0f3a5a}
-.top{display:flex;gap:8px;padding:10px;background:#fff;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:20}
-.top button{border:1px solid #d6ecff;background:#f0f8ff;padding:8px 14px;border-radius:22px;font-family:'Cairo';font-weight:800;color:#0a5a9a;cursor:pointer}
-.top button.active{background:#0288d1;color:#fff}
-.toolbar{display:flex;gap:8px;justify-content:center;align-items:center;padding:10px;background:#fff;flex-wrap:wrap;border-top:1px solid #eee}
-.toolbar button{background:#0288d1;color:#fff;border:none;padding:9px 18px;border-radius:22px;font-weight:900;cursor:pointer;font-family:'Cairo'}
-.toolbar .light{background:#eef7ff;color:#0a5a9a;border:1px solid #cce}
-.card{max-width:500px;margin:14px auto;background:#fff;border-radius:26px;padding:22px;box-shadow:0 12px 30px rgba(0,0,0,.07);text-align:center}
-.logo{width:148px;height:148px;border-radius:50%;border:6px solid #00b0ff;object-fit:cover;display:block;margin:auto}
-.uni{color:#0288d1;font-weight:900;margin:10px 0 4px}
-.dean{background:#e9f4fd;padding:7px 14px;border-radius:20px;display:inline-block;font-weight:800;font-size:14px}
-.box{background:#f7fcff;border:1px solid #dceeff;border-radius:18px;padding:16px;margin-top:12px;text-align:center}
-h1{font-size:30px;line-height:1.35}
-h2{font-size:26px;margin-bottom:8px}
-p{line-height:1.8;font-size:16px}
-.name{font-size:21px;font-weight:900}
-.start{background:#0288d1;color:#fff;border:none;padding:14px 24px;border-radius:30px;font-size:18px;font-weight:900;cursor:pointer;margin-top:16px;width:100%;font-family:'Cairo'}
-.slide{display:none}.slide.active{display:block}
-.code{background:#0a0f1e;color:#7ee787;text-align:left;direction:ltr;border-radius:12px;padding:14px;margin-top:12px;font-family:monospace;font-size:13px;line-height:1.6}
-footer{text-align:center;padding:14px;font-size:12px;color:#777}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--blue:#0B2C4A;--blue2:#0E4A7A;--gold:#C9A227;--light:#F4F7FA;--text:#1A2A3A}
+body{font-family:'Cairo','Tajawal',sans-serif;background:#0B2C4A;color:var(--text);overflow-x:hidden}
+body.dark{background:#111827;color:#E5E7EB}
+.topbar{position:fixed;top:0;right:0;left:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;box-shadow:0 2px 15px rgba(0,0,0,.1)}
+body.dark .topbar{background:#1F2937}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-logo{width:44px;height:44px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;line-height:1.1;text-align:center;border:2px solid var(--gold)}
+.brand b{font-size:15px;color:var(--blue)} body.dark .brand b{color:#fff}
+.brand small{display:block;font-size:11px;color:#666}
+.controls{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid #ddd;background:#fff;padding:8px 12px;border-radius:20px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px}
+.btn.active,.btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.progress{position:fixed;top:62px;right:0;left:0;height:5px;background:#E5E7EB;z-index:99}
+#progressBar{height:100%;background:var(--gold);width:5%;transition:.3s}
+.container{max-width:1000px;margin:90px auto 30px;padding:0 14px}
+.slide{display:none;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.25);min-height:560px;animation:fade .4s}
+body.dark .slide{background:#1F2937}
+.slide.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.cover{background:linear-gradient(180deg,#0B2C4A 0%,#0E4A7A 55%,#fff 55%);padding:36px 22px 22px;text-align:center}
+.cover-logo{width:110px;height:110px;background:#fff;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;border:4px solid var(--gold);font-weight:900;color:var(--blue);font-size:18px;line-height:1.2;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+.cover h3{color:#fff;font-size:16px;margin-bottom:4px}
+.cover h4{color:#FFE9A8;font-size:13px;margin-bottom:18px}
+.cover-box{background:#fff;border-radius:18px;padding:22px 16px;margin-top:10px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
+.cover-box .tag{display:inline-block;background:#FFF3CD;color:#7A5A00;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800}
+.cover-box h1{font-size:28px;line-height:1.4;color:var(--blue);margin:14px 0 8px}
+body.dark .cover-box h1{color:#fff} body.dark .cover-box{background:#374151}
+.cover-box p{color:#555;font-size:15px}
+body.dark .cover-box p{color:#D1D5DB}
+.names{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.name-card{flex:1;min-width:210px;background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:14px}
+body.dark .name-card{background:#111827}
+.name-card small{color:var(--gold);font-weight:800}
+.name-card b{display:block;font-size:17px;margin-top:4px}
+.name-card span{font-size:13px;color:#666}
+.content{padding:28px 24px}
+.content h2{font-size:24px;color:var(--blue);margin-bottom:6px} body.dark .content h2{color:#fff}
+.content .sub{color:#666;font-size:14px;margin-bottom:18px;border-bottom:3px solid var(--gold);padding-bottom:10px;display:inline-block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.cover-box h1{font-size:22px}}
+.card{background:#F8FAFC;border-radius:16px;padding:16px;border:1px solid #EEF2F7}
+body.dark .card{background:#111827}
+.card h3{font-size:16px;margin-bottom:8px}
+.card p,.card li{font-size:14px;line-height:1.8;color:#444} body.dark .card p,body.dark .card li{color:#D1D5DB}
+.card ul{padding-right:18px}
+.big{font-size:16px;line-height:1.9;background:#FFFBEA;border:1px solid #FDE68A;padding:14px;border-radius:14px}
+body.dark .big{background:#374151}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tab{padding:10px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:800}
+.tab.active{background:var(--blue);color:#fff}
+.tab-content{display:none;background:#F8FAFC;padding:16px;border-radius:14px;line-height:1.9;font-size:14px}
+body.dark .tab-content{background:#111827}
+.tab-content.active{display:block}
+.demo-box{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+.demo{flex:1;min-width:150px;text-align:center;padding:14px;border-radius:14px}
+.demo.bad{background:#FEE2E2}.demo.good{background:#DCFCE7}
+.quiz-q{background:#F8FAFC;padding:16px;border-radius:14px;margin-bottom:12px} body.dark .quiz-q{background:#111827}
+.quiz-q b{display:block;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:right;padding:10px 12px;margin:6px 0;border:1px solid #ddd;background:#fff;border-radius:10px;cursor:pointer;font-family:inherit}
+.opt.correct{background:#DCFCE7;border-color:green}.opt.wrong{background:#FEE2E2;border-color:red}
+.feedback{font-weight:800;margin-top:8px}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#F8FAFC;border-top:1px solid #eee}
+body.dark .nav{background:#111827}
+.nav button{padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-weight:800;font-family:inherit}
+.prev{background:#E5E7EB}.next{background:var(--blue);color:#fff}.next:disabled{opacity:.4}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.dot{width:10px;height:10px;border-radius:50%;background:#D1D5DB;border:none;cursor:pointer}
+.dot.active{background:var(--gold);transform:scale(1.3)}
+.menu{margin:18px auto;max-width:1000px;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.menu button{padding:8px 13px;border-radius:20px;border:none;background:#fff;cursor:pointer;font-weight:700;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.menu button.active{background:var(--gold);color:#fff}
+.footer{text-align:center;color:#fff;font-size:12px;padding:10px;opacity:.8}
+.check{font-size:28px}
 </style>
 </head>
 <body>
-<div class="top">
-<button class="active" onclick="go(0)">🏠 البداية</button>
-<button onclick="go(1)">1 وضوح البنية</button>
-<button onclick="go(2)">2 التباين</button>
-<button onclick="go(3)">3 البدائل النصية</button>
-<button onclick="go(4)">4 سهولة الاستخدام</button>
+
+<div class="topbar">
+<div class="brand"><div class="brand-logo">القدس<br>المفتوحة</div><div><b>جامعة القدس المفتوحة</b><small>عمادة الدراسات العليا • ماجستير</small></div></div>
+<div class="controls">
+<button class="btn" onclick="changeFont(1)">تكبير الخط +A</button>
+<button class="btn" onclick="changeFont(-1)">تصغير -A</button>
+<button class="btn" id="darkBtn" onclick="toggleDark()">🌙 ليلي</button>
+<button class="btn" onclick="speakSlide()">🔊 اقرأ الشريحة</button>
 </div>
-<div class="toolbar">
-<button>👥 الغرف</button>
-<button>📋 لوحة الإجابات</button>
-<button class="light" onclick="zoom(-1)">A-</button><b id="z">100%</b><button class="light" onclick="zoom(1)">A+</button>
-<button class="light">🛠️ أدوات فحص</button>
 </div>
-<main>
-<section class="slide active"><div class="card">
-<img class="logo" src="https://upload.wikimedia.org/wikipedia/ar/5/5f/Al-Quds_Open_University_logo.png" alt="شعار جامعة القدس المفتوحة">
-<div class="uni">جامعة القدس المفتوحة</div>
-<span class="dean">🎓 عمادة الدراسات العليا</span>
-<div class="box"><b>برنامج الماجستير: الموارد التعليمية المفتوحة</b><h1>الوصول الشامل وجودة تجربة المستخدم</h1></div>
-<div class="box">👥 <b>إعداد الطالبة:</b><br><span class="name">لينا عصام عبدالرحمن</span></div>
-<div class="box">🎓 <b>إشراف الدكتور:</b><br><span class="name">د. محمود حوامدة</span></div>
-<button class="start" onclick="go(1)">▶ ابدأ العرض التقديمي</button>
-<p style="font-size:12px;margin-top:10px;color:#888">مرخص CC BY 4.0 - لينا عصام عبدالرحمن | 2026</p>
-</div></section>
+<div class="progress"><div id="progressBar"></div></div>
 
-<section class="slide"><div class="card"><h2>1 - وضوح البنية</h2><p>من العام إلى الخاص، كل شريحة لها عنوان واضح وهدف واحد فقط.</p><div class="box" style="text-align:right">✅ عنوان واضح<br>✅ ترتيب منطقي<br>✅ تنقل سريع من الأزرار فوق</div><button class="start" onclick="go(2)">التالي ➜</button></div></section>
+<div class="container">
 
-<section class="slide"><div class="card"><h2>2 - التباين</h2><p>نص غامق على خلفية فاتحة = قراءة مريحة للجميع.</p><div style="background:#0288d1;color:#fff;padding:16px;border-radius:14px;margin-top:12px;font-weight:900">مثال تباين عالي ✅ واضح</div><div style="background:#eee;color:#aaa;padding:16px;border-radius:14px;margin-top:8px">مثال تباين ضعيف ❌ صعب</div><button class="start" onclick="go(3)">التالي ➜</button></div></section>
+<!-- 1 الغلاف -->
+<div class="slide active" data-title="الغلاف">
+<div class="cover">
+<div class="cover-logo">جامعة<br>القدس<br>المفتوحة</div>
+<h3>جامعة القدس المفتوحة</h3><h4>عمادة الدراسات العليا • برنامج الماجستير</h4>
+<div class="cover-box">
+<span class="tag">✦ عرض تقديمي تفاعلي • مادة كاملة ✦</span>
+<h1>الوصول الشامل<br>وجودة تجربة المستخدم</h1>
+<p>تصميم تجارب رقمية يستطيع الجميع استخدامها — بسهولة، بعدالة، وبكرامة</p>
+<div class="names">
+<div class="name-card"><small>إعداد الطالبة</small><b>لينا عصام عبدالرحمن</b><span>طالبة ماجستير</span></div>
+<div class="name-card"><small>إشراف</small><b>د. محمود حوامدة</b><span>أستاذ مساق</span></div>
+</div>
+</div>
+</div>
+<div class="nav"><span>شريحة 1 من 10</span><button class="next" onclick="nextSlide()">ابدأ العرض التقديمي →</button></div>
+</div>
 
-<section class="slide"><div class="card"><h2>3 - البدائل النصية</h2><p>كل صورة لها وصف alt، حتى قارئ الشاشة يقرأها.</p><div class="code">&lt;img src="logo.png"<br>&nbsp;&nbsp;alt="شعار جامعة القدس المفتوحة"&gt;</div><button class="start" onclick="go(4)">التالي ➜</button></div></section>
+<!-- 2 الفهرس -->
+<div class="slide" data-title="الفهرس">
+<div class="content"><h2>🗂️ ماذا سنغطي اليوم؟</h2><span class="sub">اضغطي على أي عنوان لفتحه مباشرة</span>
+<div class="grid">
+<div class="card" onclick="goTo(2)" style="cursor:pointer"><h3>1. ما هو الوصول الشامل؟</h3><p>تعريف بسيط + أمثلة حياتية</p></div>
+<div class="card" onclick="goTo(3)" style="cursor:pointer"><h3>2. لماذا يهمنا؟</h3><p>1.3 مليار شخص حول العالم</p></div>
+<div class="card" onclick="goTo(4)" style="cursor:pointer"><h3>3. مبادئ WCAG الأربعة</h3><p>قابل للإدراك، التشغيل، الفهم، المتانة</p></div>
+<div class="card" onclick="goTo(5)" style="cursor:pointer"><h3>4. تجربة المستخدم UX</h3><p>الفرق بين UX و UI</p></div>
+<div class="card" onclick="goTo(6)" style="cursor:pointer"><h3>5. تجربة تفاعلية حية</h3><p>جربي بنفسك: تباين، خط، قارئ شاشة</p></div>
+<div class="card" onclick="goTo(7)" style="cursor:pointer"><h3>6. اختبار تفاعلي</h3><p>5 أسئلة، هل أنتِ جاهزة؟</p></div>
+</div>
+<div class="big" style="margin-top:14px">🎯 <b>هدف العرض:</b> في نهاية العرض، ستكونين قادرة على تصميم موقع يستطيع استخدامه شخص كفيف، وشخص أصم، وشخص كبير في السن، وشخص يستخدم الهاتف بيد واحدة.</div>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><div class="dots"></div><button class="next" onclick="nextSlide()">التالي →</button></div>
+</div>
 
-<section class="slide"><div class="card"><h2>4 - سهولة الاستخدام</h2><p>أزرار كبيرة، تنقل بالكيبورد، تكبير خط، بدون حركات مزعجة.</p><div class="box" style="text-align:right">⌨️ جرب الأسهم ← →<br>👆 جرب اللمس من الجوال<br>🔍 جرب زر A+ فوق</div><button class="start" onclick="go(0)">↩ الرجوع للبداية</button></div></section>
-</main>
-<footer>من إعداد: لينا عصام عبدالرحمن | ماجستير تكنولوجيا التعليم - جامعة القدس المفتوحة | CC BY 4.0</footer>
+<!-- 3 تعريف -->
+<div class="slide" data-title="التعريف">
+<div class="content"><h2>♿ ما هو الوصول الشامل؟</h2><span class="sub">Accessibility - إتاحة الوصول للجميع</span>
+<div class="big">الوصول الشامل يعني أن <b>أي شخص</b> يستطيع استخدام موقعك أو تطبيقك، بغض النظر عن قدراته الجسدية، أو عمره، أو جهازه، أو سرعة الإنترنت عنده.</div>
+<div class="tabs"><button class="tab active" onclick="showTab(event,'t1')">👁️ كفيف</button><button class="tab" onclick="showTab(event,'t2')">👂 أصم</button><button class="tab" onclick="showTab(event,'t3')">👴 كبير سن</button><button class="tab" onclick="showTab(event,'t4')">📱 إعاقة مؤقتة</button></div>
+<div id="t1" class="tab-content active"><b>شخص كفيف:</b> يستخدم قارئ شاشة. يحتاج وصفاً نصياً لكل صورة، وأزراراً واضحة، وتنقلاً كاملاً بلوحة المفاتيح.</div>
+<div id="t2" class="tab-content"><b>شخص أصم:</b> لا يسمع الفيديو. يحتاج ترجمة نصية (Subtitles) وترجمة لغة إشارة، وعدم الاعتماد على الصوت فقط للتنبيهات.</div>
+<div id="t3" class="tab-content"><b>كبير في السن:</b> يحتاج خطاً كبيراً، أزراراً كبيرة، تبايناً عالياً، وخطوات بسيطة بدون تعقيد.</div>
+<div id="t4" class="tab-content"><b>إعاقة مؤقتة:</b> يد مكسورة، شاشة مكسورة، شمس قوية، إنترنت ضعيف. الوصول الشامل يساعدنا جميعاً في يوم ما!</div>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
+</div>
+
+<!-- 4 لماذا -->
+<div class="slide" data-title="لماذا يهمنا">
+<div class="content"><h2>🌍 لماذا يهمنا؟ أرقام لا يمكن تجاهلها</h2><span class="sub">الوصول الشامل ليس رفاهية، هو حق وضرورة</span>
+<div class="grid">
+<div class="card" style="text-align:center"><div class="check">1.3 مليار</div><h3>شخص حول العالم</h3><p>لديهم إعاقة ما - حسب منظمة الصحة العالمية</p></div>
+<div class="card" style="text-align:center"><div class="check">71%</div><h3>يغادرون الموقع</h3><p>إذا واجهوا صعوبة في الوصول، ولا يعودون أبداً</p></div>
+<div class="card"><h3>✅ فوائد قانونية</h3><ul><li>تجنب الغرامات والقضايا</li><li>الالتزام بمعايير WCAG</li><li>مواقع حكومية وتعليمية ملزمة</li></ul></div>
+<div class="card"><h3>💰 فوائد تجارية</h3><ul><li>جمهور أكبر = مبيعات أكثر</li><li>تحسين SEO في جوجل</li><li>سمعة احترافية للجامعة</li></ul></div>
+</div>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
+</div>
+
+<!-- 5 WCAG -->
+<div class="slide" data-title="مبادئ WCAG">
+<div class="content"><h2>📏 المبادئ الأربعة WCAG</h2><span class="sub">اضغطي على أي مبدأ لتفاصيله</span>
+<div class="grid">
+<div class="card"><h3>1. قابل للإدراك 👁️ Perceivable</h3><p>هل يستطيع المستخدم رؤية أو سماع المحتوى؟<br>• نص بديل للصور<br>• تباين ألوان عالي<br>• ترجمة للفيديو</p></div>
+<div class="card"><h3>2. قابل للتشغيل ⌨️ Operable</h3><p>هل يستطيع التحكم بالموقع؟<br>• يعمل بالكيبورد كاملاً<br>• وقت كافي للقراءة<br>• لا يوجد محتوى وامض</p></div>
+<div class="card"><h3>3. قابل للفهم 🧠 Understandable</h3><p>هل المحتوى واضح؟<br>• لغة بسيطة<br>• تنقل متسق<br>• رسائل خطأ واضحة</p></div>
+<div class="card"><h3>4. متين 💪 Robust</h3><p>هل يعمل مع كل الأجهزة؟<br>• يعمل مع قارئات الشاشة<br>• كود نظيف<br>• يعمل على الجوال والكمبيوتر</p></div>
+</div>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
+</div>
+
+<!-- 6 UX -->
+<div class="slide" data-title="تجربة المستخدم">
+<div class="content"><h2>✨ تجربة المستخدم UX</h2><span class="sub">الوصول الجيد = تجربة ممتازة للجميع</span>
+<div class="demo-box">
+<div class="demo bad"><h3>❌ موقع سيء</h3><p>خط صغير<br>ألوان باهتة<br>أزرار صغيرة<br>لا يعمل بالكيبورد</p><button style="font-size:10px;padding:4px;background:#ccc;border:none;border-radius:5px">زر صغير</button></div>
+<div class="demo good"><h3>✅ موقع ممتاز</h3><p>خط واضح<br>تباين عالي<br>أزرار كبيرة<br>يعمل للجميع</p><button style="font-size:15px;padding:10px 18px;background:#0B2C4A;color:#fff;border:none;border-radius:10px">زر واضح وسهل</button></div>
+</div>
+<div class="big" style="margin-top:12px"><b>الفرق بين UI و UX:</b><br>UI = شكل الزر ولونه | UX = شعورك عندما تكبس الزر، هل وجدت ما تريد بسرعة؟ الوصول الشامل يجعل الاثنين ممتازين.</div>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
+</div>
+
+<!-- 7 تجربة حية -->
+<div class="slide" data-title="تجربة حية">
+<div class="content"><h2>🧪 جربي بنفسك - تجربة تفاعلية حية</h2><span class="sub">هذه الأزرار شغالة فعلاً في هذا العرض</span>
+<p>جربي الآن من الشريط العلوي:</p>
+<ul style="line-height:2;padding-right:20px">
+<li><b>تكبير الخط +A:</b> هل لاحظتي كيف يكبر كل النص؟ هذا يساعد ضعاف البصر.</li>
+<li><b>الوضع الليلي 🌙:</b> يريح العين ويقلل إجهادها.</li>
+<li><b>اقرأ الشريحة 🔊:</b> سيقرأ الكمبيوتر الشريحة بصوت عالي - مثل قارئ الشاشة للمكفوفين.</li>
+</ul>
+<div style="margin-top:14px;text-align:center">
+<button class="btn" style="background:#0B2C4A;color:#fff;padding:12px 20px" onclick="alert('ممتاز! هذا الزر كبير وواضح، ويعمل باللمس وبالكيبورد - هذا هو الوصول الشامل')">جربي تكبسي عليّ 👆</button>
+<button class="btn" style="background:#C9A227;color:#fff;padding:12px 20px" onclick="document.body.style.fontSize='20px';alert('تم تكبير الخط!')">تكبير الخط الآن</button>
+</div>
+<div class="big" style="margin-top:14px">💡 <b>لاحظي:</b> عندما صممنا هذا العرض، فكرنا فيكي أنتِ أيضاً - لو كنتِ تعبانة، أو في الشمس، أو مستعجلة، ستجدين كل شيء واضحاً وسهلاً.</div>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
+</div>
+
+<!-- 8 اختبار -->
+<div class="slide" data-title="الاختبار">
+<div class="content"><h2>🎯 اختبار سريع - هل فهمتِ؟</h2><span class="sub">اكبسي على الإجابة، وسيخبرك فوراً صح أم خطأ. نتيجتك: <span id="score">0 / 5</span></span>
+<div id="quiz"></div>
+<button class="btn" style="background:#C9A227;color:#fff;padding:10px 18px" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
+</div>
+
+<!-- 9 أمثلة -->
+<div class="slide" data-title="أمثلة عملية">
+<div class="content"><h2>🛠️ أمثلة عملية من حياتنا</h2><span class="sub">كيف نطبق الوصول الشامل في مشاريعنا؟</span>
+<div class="grid">
+<div class="card"><h3>🎓 موقع جامعة</h3><p>• وصف لكل صورة<br>• فيديو محاضرة مع ترجمة<br>• نموذج تسجيل يعمل بالكيبورد</p></div>
+<div class="card"><h3>🛒 متجر إلكتروني</h3><p>• أزرار كبيرة "أضف للسلة"<br>• أسعار بخط واضح<br>• بحث بالصوت</p></div>
+<div class="card"><h3>🏥 تطبيق صحي</h3><p>• تنبيه دواء بالصوت والنص<br>• ألوان لا تعتمد على اللون فقط<br>• خط كبير لكبار السن</p></div>
+<div class="card"><h3>📱 هذا العرض نفسه!</h3><p>• يعمل على الجوال والكمبيوتر<br>• أزرار كبيرة<br>• قراءة صوتية<br>• وضع ليلي</p></div>
+</div>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
+</div>
+
+<!-- 10 خاتمة -->
+<div class="slide" data-title="الخاتمة">
+<div class="content" style="text-align:center">
+<div style="font-size:50px">❤️</div>
+<h2 style="font-size:28px">التصميم للجميع، هو تصميم أفضل للجميع</h2>
+<p style="margin:12px 0;line-height:1.9">عندما نصمم لشخص كفيف، نحن نحسن التجربة لكل الناس.<br>عندما نكبر الخط، نحن نساعد الجميع على القراءة أسرع.<br><b>الوصول الشامل ليس إضافة، هو أساس الجودة.</b></p>
+<div class="names">
+<div class="name-card"><small>إعداد</small><b>لينا عصام عبدالرحمن</b></div>
+<div class="name-card"><small>إشراف</small><b>د. محمود حوامدة</b></div>
+</div>
+<div style="margin-top:18px">
+<button class="btn" style="background:var(--blue);color:#fff;padding:13px 24px;font-size:15px" onclick="goTo(0)">🔄 إعادة العرض من البداية</button>
+<button class="btn" style="background:var(--gold);color:#fff;padding:13px 24px;font-size:15px" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+</div>
+<p style="margin-top:14px;font-size:13px;color:#888">شكراً لكم على حسن استماعكم • جامعة القدس المفتوحة • 2026</p>
+</div>
+<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><span>انتهى العرض ✅</span></div>
+</div>
+
+</div>
+
+<div class="menu" id="menu"></div>
+<div class="footer">جامعة القدس المفتوحة • عمادة الدراسات العليا • لينا عصام عبدالرحمن • إشراف د. محمود حوامدة</div>
+
 <script>
-let cur=0,slides=document.querySelectorAll('.slide'),btns=document.querySelectorAll('.top button'),sz=100;
-function go(n){cur=n;slides.forEach(s=>s.classList.remove('active'));slides[n].classList.add('active');btns.forEach(b=>b.classList.remove('active'));if(btns[n])btns[n].classList.add('active');window.scrollTo(0,0)}
-function zoom(d){sz+=d*10;document.body.style.fontSize=sz/100*16+'px';document.getElementById('z').textContent=sz+'%'}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(Math.min(cur+1,slides.length-1));if(e.key==='ArrowRight')go(Math.max(cur-1,0))});
+let current=0; const slides=document.querySelectorAll('.slide'); let fontSize=16;
+let questions=[
+{q:"ما هو الوصول الشامل؟",opts:["تصميم للجميع فقط","تصميم يستطيع الجميع استخدامه بغض النظر عن قدراتهم","تصميم ألوان جميلة"],a:1},
+{q:"كم عدد الأشخاص ذوي الإعاقة حول العالم؟",opts:["100 مليون","1.3 مليار","10 مليون"],a:1},
+{q:"ما هو أول مبادئ WCAG؟",opts:["قابل للإدراك","سريع","ملون"],a:0},
+{q:"ماذا يحتاج الشخص الكفيف في الموقع؟",opts:["موسيقى","وصف نصي للصور وقارئ شاشة","فيديو فقط"],a:1},
+{q:"ما الفرق بين UX و UI؟",opts:["لا فرق","UI الشكل، UX الشعور والتجربة","UX هو اللون فقط"],a:1}
+];
+let score=0, answered={};
+function renderQuiz(){
+let h=''; questions.forEach((qq,i)=>{
+h+=`<div class="quiz-q"><b>${i+1}. ${qq.q}</b>`; qq.opts.forEach((o,j)=>{h+=`<button class="opt" id="q${i}o${j}" onclick="check(${i},${j},this)">${o}</button>`}); h+=`<div class="feedback" id="f${i}"></div></div>`;});
+document.getElementById('quiz').innerHTML=h;
+}
+function check(i,j,el){
+if(answered[i]) return; answered[i]=true;
+if(j===questions[i].a){el.classList.add('correct');document.getElementById('f'+i).innerHTML='✅ إجابة صحيحة! أحسنتِ';score++;}
+else{el.classList.add('wrong');document.getElementById('f'+i).innerHTML='❌ حاولي مرة أخرى في الإعادة، الإجابة الصحيحة: '+questions[i].opts[questions[i].a];document.getElementById('q'+i+'o'+questions[i].a).classList.add('correct');}
+document.getElementById('score').textContent=score+' / 5';
+if(Object.keys(answered).length===5) setTimeout(()=>alert('رائع! نتيجتك: '+score+' من 5 🎉'),300);
+}
+function resetQuiz(){score=0;answered={};document.getElementById('score').textContent='0 / 5';renderQuiz();}
+function showSlide(n){
+slides.forEach((s,i)=>s.classList.toggle('active',i===n));
+document.getElementById('progressBar').style.width=((n+1)/slides.length*100)+'%';
+document.querySelectorAll('.menu button').forEach((b,i)=>b.classList.toggle('active',i===n));
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextSlide(){if(current<slides.length-1){current++;showSlide(current);}}
+function prevSlide(){if(current>0){current--;showSlide(current);}}
+function goTo(n){current=n;showSlide(n);}
+function showTab(e,id){
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+e.target.classList.add('active');document.getElementById(id).classList.add('active');
+}
+function changeFont(d){fontSize+=d;document.body.style.fontSize=fontSize+'px';document.querySelectorAll('.content p, .content li, .card p').forEach(el=>el.style.fontSize=(14+d*2)+'px');}
+function toggleDark(){document.body.classList.toggle('dark');document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️ نهاري':'🌙 ليلي';}
+function speakSlide(){
+let txt=slides[current].innerText;let u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';speechSynthesis.cancel();speechSynthesis.speak(u);
+}
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft') nextSlide();if(e.key==='ArrowRight') prevSlide();});
+let menu=document.getElementById('menu');slides.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.title;b.onclick=()=>goTo(i);menu.appendChild(b);});
+renderQuiz();showSlide(0);
 </script>
 </body>
 </html>
