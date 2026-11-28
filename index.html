@@ -1,296 +1,675 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>الوصول الشامل وجودة تجربة المستخدم | لينا عصام عبدالرحمن</title>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--blue:#0B2C4A;--blue2:#0E4A7A;--gold:#C9A227;--light:#F4F7FA;--text:#1A2A3A}
-body{font-family:'Cairo','Tajawal',sans-serif;background:#0B2C4A;color:var(--text);overflow-x:hidden}
-body.dark{background:#111827;color:#E5E7EB}
-.topbar{position:fixed;top:0;right:0;left:0;z-index:100;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;box-shadow:0 2px 15px rgba(0,0,0,.1)}
-body.dark .topbar{background:#1F2937}
-.brand{display:flex;align-items:center;gap:10px}
-.brand-logo{width:44px;height:44px;background:var(--blue);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px;line-height:1.1;text-align:center;border:2px solid var(--gold)}
-.brand b{font-size:15px;color:var(--blue)} body.dark .brand b{color:#fff}
-.brand small{display:block;font-size:11px;color:#666}
-.controls{display:flex;gap:6px;flex-wrap:wrap}
-.btn{border:1px solid #ddd;background:#fff;padding:8px 12px;border-radius:20px;cursor:pointer;font-family:inherit;font-weight:700;font-size:13px}
-.btn.active,.btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-.progress{position:fixed;top:62px;right:0;left:0;height:5px;background:#E5E7EB;z-index:99}
-#progressBar{height:100%;background:var(--gold);width:5%;transition:.3s}
-.container{max-width:1000px;margin:90px auto 30px;padding:0 14px}
-.slide{display:none;background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.25);min-height:560px;animation:fade .4s}
-body.dark .slide{background:#1F2937}
-.slide.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
-.cover{background:linear-gradient(180deg,#0B2C4A 0%,#0E4A7A 55%,#fff 55%);padding:36px 22px 22px;text-align:center}
-.cover-logo{width:110px;height:110px;background:#fff;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;border:4px solid var(--gold);font-weight:900;color:var(--blue);font-size:18px;line-height:1.2;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,.2)}
-.cover h3{color:#fff;font-size:16px;margin-bottom:4px}
-.cover h4{color:#FFE9A8;font-size:13px;margin-bottom:18px}
-.cover-box{background:#fff;border-radius:18px;padding:22px 16px;margin-top:10px;box-shadow:0 5px 20px rgba(0,0,0,.08)}
-.cover-box .tag{display:inline-block;background:#FFF3CD;color:#7A5A00;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:800}
-.cover-box h1{font-size:28px;line-height:1.4;color:var(--blue);margin:14px 0 8px}
-body.dark .cover-box h1{color:#fff} body.dark .cover-box{background:#374151}
-.cover-box p{color:#555;font-size:15px}
-body.dark .cover-box p{color:#D1D5DB}
-.names{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.name-card{flex:1;min-width:210px;background:#F8FAFC;border:1px solid #E5E7EB;border-radius:14px;padding:14px}
-body.dark .name-card{background:#111827}
-.name-card small{color:var(--gold);font-weight:800}
-.name-card b{display:block;font-size:17px;margin-top:4px}
-.name-card span{font-size:13px;color:#666}
-.content{padding:28px 24px}
-.content h2{font-size:24px;color:var(--blue);margin-bottom:6px} body.dark .content h2{color:#fff}
-.content .sub{color:#666;font-size:14px;margin-bottom:18px;border-bottom:3px solid var(--gold);padding-bottom:10px;display:inline-block}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
-@media(max-width:650px){.grid{grid-template-columns:1fr}.cover-box h1{font-size:22px}}
-.card{background:#F8FAFC;border-radius:16px;padding:16px;border:1px solid #EEF2F7}
-body.dark .card{background:#111827}
-.card h3{font-size:16px;margin-bottom:8px}
-.card p,.card li{font-size:14px;line-height:1.8;color:#444} body.dark .card p,body.dark .card li{color:#D1D5DB}
-.card ul{padding-right:18px}
-.big{font-size:16px;line-height:1.9;background:#FFFBEA;border:1px solid #FDE68A;padding:14px;border-radius:14px}
-body.dark .big{background:#374151}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
-.tab{padding:10px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:800}
-.tab.active{background:var(--blue);color:#fff}
-.tab-content{display:none;background:#F8FAFC;padding:16px;border-radius:14px;line-height:1.9;font-size:14px}
-body.dark .tab-content{background:#111827}
-.tab-content.active{display:block}
-.demo-box{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
-.demo{flex:1;min-width:150px;text-align:center;padding:14px;border-radius:14px}
-.demo.bad{background:#FEE2E2}.demo.good{background:#DCFCE7}
-.quiz-q{background:#F8FAFC;padding:16px;border-radius:14px;margin-bottom:12px} body.dark .quiz-q{background:#111827}
-.quiz-q b{display:block;margin-bottom:10px}
-.opt{display:block;width:100%;text-align:right;padding:10px 12px;margin:6px 0;border:1px solid #ddd;background:#fff;border-radius:10px;cursor:pointer;font-family:inherit}
-.opt.correct{background:#DCFCE7;border-color:green}.opt.wrong{background:#FEE2E2;border-color:red}
-.feedback{font-weight:800;margin-top:8px}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:#F8FAFC;border-top:1px solid #eee}
-body.dark .nav{background:#111827}
-.nav button{padding:12px 22px;border-radius:12px;border:none;cursor:pointer;font-weight:800;font-family:inherit}
-.prev{background:#E5E7EB}.next{background:var(--blue);color:#fff}.next:disabled{opacity:.4}
-.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
-.dot{width:10px;height:10px;border-radius:50%;background:#D1D5DB;border:none;cursor:pointer}
-.dot.active{background:var(--gold);transform:scale(1.3)}
-.menu{margin:18px auto;max-width:1000px;padding:0 14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.menu button{padding:8px 13px;border-radius:20px;border:none;background:#fff;cursor:pointer;font-weight:700;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.menu button.active{background:var(--gold);color:#fff}
-.footer{text-align:center;color:#fff;font-size:12px;padding:10px;opacity:.8}
-.check{font-size:28px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مساق الموارد المفتوحة والمشاع | لينا عصام عبدالرحمن</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f766e;
+            --primary-dark: #115e59;
+            --primary-light: #ccfbf1;
+            --green: #16a34a;
+            --amber: #d97706;
+            --amber-bg: #fffbeb;
+            --bg: #f8fafc;
+            --card: #ffffff;
+            --text: #1e293b;
+            --muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --border: #334155;
+            --amber-bg: #292524;
+            --primary-light: #134e4a;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* شريط الأدوات العلوي */
+        .top-bar {
+            background: #020617;
+            color: #fff;
+            padding: 0.7rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
+        .status-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
+        .badge { padding: 0.2rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
+        .badge-green { background: var(--green); color: #fff; }
+        .badge-amber { background: var(--amber); color: #fff; }
+
+        .toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .btn {
+            border: none;
+            padding: 0.45rem 0.95rem;
+            border-radius: 6px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: opacity 0.2s, transform 0.1s;
+        }
+        .btn:hover { opacity: 0.9; }
+        .btn:active { transform: scale(0.98); }
+        .btn-edit { background: #f59e0b; color: #0f172a; }
+        .btn-save { background: var(--green); color: #fff; display: none; }
+        .btn-theme { background: #334155; color: #fff; }
+        .btn-primary { background: var(--primary); color: #fff; padding: 0.6rem 1.2rem; }
+
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, #0f172a 0%, var(--primary-dark) 50%, var(--primary) 100%);
+            color: #fff;
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+        }
+        header h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 0.6rem; }
+        header p { max-width: 720px; margin: 0 auto; opacity: 0.92; font-size: 1.05rem; }
+        .author-pill {
+            display: inline-block;
+            margin-top: 1.25rem;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 0.55rem 1.4rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* شريط التنقل السريع */
+        nav.quick-nav {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.2rem;
+            font-size: 0.92rem;
+            font-weight: 700;
+        }
+        nav.quick-nav a { color: var(--text); text-decoration: none; }
+        nav.quick-nav a:hover { color: var(--primary); }
+
+        .container { max-width: 1020px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+        .section-title {
+            font-size: 1.55rem;
+            color: var(--primary);
+            margin: 2.5rem 0 1.25rem;
+            border-right: 4px solid var(--amber);
+            padding-right: 0.75rem;
+        }
+        .section-title:first-of-type { margin-top: 0; }
+
+        /* صندوق الحقوق المحمي */
+        .attribution-box {
+            background: var(--amber-bg);
+            border: 2px solid var(--amber);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .attribution-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+        .attribution-box h2 { color: var(--amber); font-size: 1.2rem; }
+        .citation-text {
+            background: var(--card);
+            border: 1px dashed var(--amber);
+            padding: 0.9rem 1rem;
+            border-radius: 8px;
+            font-size: 0.93rem;
+            margin: 0.75rem 0 1rem;
+        }
+
+        /* مستكشف الصلاحيات الخمس 5Rs */
+        .rs-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
+        .r-tab {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.6rem 1.1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .r-tab.active, .r-tab:hover {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .r-display {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        .r-display h3 { color: var(--primary); margin-bottom: 0.4rem; }
+        .r-example {
+            margin-top: 0.75rem;
+            padding: 0.75rem 1rem;
+            background: var(--primary-light);
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+
+        /* أداة اختيار الرخصة التفاعلية */
+        .chooser-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.25rem;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        .chooser-q { margin-bottom: 1rem; }
+        .chooser-q label { display: block; font-weight: 700; margin-bottom: 0.4rem; font-size: 0.95rem; }
+        .chooser-q select {
+            width: 100%;
+            padding: 0.55rem;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.92rem;
+        }
+        .chooser-result {
+            background: var(--bg);
+            border: 2px solid var(--primary);
+            border-radius: 10px;
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .license-code { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin-bottom: 0.4rem; }
+
+        /* الوحدات الدراسية وشريط التقدم */
+        .progress-wrap {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.25rem;
+        }
+        .progress-bar-bg {
+            width: 100%;
+            height: 12px;
+            background: var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--green);
+            transition: width 0.4s ease;
+        }
+        .unit-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow);
+        }
+        .unit-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .unit-header h3 { color: var(--primary); font-size: 1.15rem; }
+        .unit-check { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; cursor: pointer; font-weight: 700; }
+        .unit-check input { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
+
+        /* الاختبار التفاعلي */
+        .quiz-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+        .quiz-q { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
+        .quiz-q:last-of-type { border-bottom: none; }
+        .quiz-q p { font-weight: 700; margin-bottom: 0.7rem; }
+        .quiz-options { display: grid; gap: 0.5rem; }
+        .quiz-opt {
+            text-align: right;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 0.65rem 1rem;
+            border-radius: 8px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .quiz-opt:hover { border-color: var(--primary); }
+        .quiz-opt.correct { background: #dcfce7; border-color: var(--green); color: #14532d; font-weight: 700; }
+        .quiz-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
+        .quiz-feedback { font-size: 0.88rem; margin-top: 0.5rem; font-weight: 700; }
+        .quiz-score {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: var(--primary-light);
+            border-radius: 8px;
+            font-weight: 800;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* دليل المستودعات */
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+        .repo-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .repo-card h4 { color: var(--primary); margin-bottom: 0.35rem; }
+        .repo-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.8rem; }
+        .repo-card a { color: var(--amber); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
+
+        /* وضع التعديل المباشر */
+        .is-editing [data-editable] {
+            outline: 2px dashed #f59e0b;
+            background: rgba(245, 158, 11, 0.12);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+        }
+
+        footer {
+            background: #020617;
+            color: #cbd5e1;
+            text-align: center;
+            padding: 2.2rem 1.5rem;
+            font-size: 0.9rem;
+            margin-top: 3rem;
+        }
+        footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
+    </style>
 </head>
 <body>
 
-<div class="topbar">
-<div class="brand"><div class="brand-logo">القدس<br>المفتوحة</div><div><b>جامعة القدس المفتوحة</b><small>عمادة الدراسات العليا • ماجستير</small></div></div>
-<div class="controls">
-<button class="btn" onclick="changeFont(1)">تكبير الخط +A</button>
-<button class="btn" onclick="changeFont(-1)">تصغير -A</button>
-<button class="btn" id="darkBtn" onclick="toggleDark()">🌙 ليلي</button>
-<button class="btn" onclick="speakSlide()">🔊 اقرأ الشريحة</button>
-</div>
-</div>
-<div class="progress"><div id="progressBar"></div></div>
-
-<div class="container">
-
-<!-- 1 الغلاف -->
-<div class="slide active" data-title="الغلاف">
-<div class="cover">
-<div class="cover-logo">جامعة<br>القدس<br>المفتوحة</div>
-<h3>جامعة القدس المفتوحة</h3><h4>عمادة الدراسات العليا • برنامج الماجستير</h4>
-<div class="cover-box">
-<span class="tag">✦ عرض تقديمي تفاعلي • مادة كاملة ✦</span>
-<h1>الوصول الشامل<br>وجودة تجربة المستخدم</h1>
-<p>تصميم تجارب رقمية يستطيع الجميع استخدامها — بسهولة، بعدالة، وبكرامة</p>
-<div class="names">
-<div class="name-card"><small>إعداد الطالبة</small><b>لينا عصام عبدالرحمن</b><span>طالبة ماجستير</span></div>
-<div class="name-card"><small>إشراف</small><b>د. محمود حوامدة</b><span>أستاذ مساق</span></div>
-</div>
-</div>
-</div>
-<div class="nav"><span>شريحة 1 من 10</span><button class="next" onclick="nextSlide()">ابدأ العرض التقديمي →</button></div>
+<!-- شريط الأدوات -->
+<div class="top-bar">
+    <div class="status-badges">
+        <span class="badge badge-green">✅ قابل للتعديل</span>
+        <span class="badge badge-amber">🔒 حفظ حقوق المؤلفة (CC BY 4.0)</span>
+    </div>
+    <div class="toolbar-actions">
+        <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 الوضع الليلي</button>
+        <button class="btn btn-edit" onclick="toggleEdit()" id="toggleEditBtn">✏️ تفعيل التعديل المباشر</button>
+        <button class="btn btn-save" onclick="downloadPage()" id="downloadBtn">💾 تنزيل النسخة المعدلة</button>
+    </div>
 </div>
 
-<!-- 2 الفهرس -->
-<div class="slide" data-title="الفهرس">
-<div class="content"><h2>🗂️ ماذا سنغطي اليوم؟</h2><span class="sub">اضغطي على أي عنوان لفتحه مباشرة</span>
-<div class="grid">
-<div class="card" onclick="goTo(2)" style="cursor:pointer"><h3>1. ما هو الوصول الشامل؟</h3><p>تعريف بسيط + أمثلة حياتية</p></div>
-<div class="card" onclick="goTo(3)" style="cursor:pointer"><h3>2. لماذا يهمنا؟</h3><p>1.3 مليار شخص حول العالم</p></div>
-<div class="card" onclick="goTo(4)" style="cursor:pointer"><h3>3. مبادئ WCAG الأربعة</h3><p>قابل للإدراك، التشغيل، الفهم، المتانة</p></div>
-<div class="card" onclick="goTo(5)" style="cursor:pointer"><h3>4. تجربة المستخدم UX</h3><p>الفرق بين UX و UI</p></div>
-<div class="card" onclick="goTo(6)" style="cursor:pointer"><h3>5. تجربة تفاعلية حية</h3><p>جربي بنفسك: تباين، خط، قارئ شاشة</p></div>
-<div class="card" onclick="goTo(7)" style="cursor:pointer"><h3>6. اختبار تفاعلي</h3><p>5 أسئلة، هل أنتِ جاهزة؟</p></div>
-</div>
-<div class="big" style="margin-top:14px">🎯 <b>هدف العرض:</b> في نهاية العرض، ستكونين قادرة على تصميم موقع يستطيع استخدامه شخص كفيف، وشخص أصم، وشخص كبير في السن، وشخص يستخدم الهاتف بيد واحدة.</div>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><div class="dots"></div><button class="next" onclick="nextSlide()">التالي →</button></div>
-</div>
+<!-- الهيدر -->
+<header>
+    <h1 data-editable>مساق الموارد المفتوحة والمشاع</h1>
+    <p data-editable>منصة تعليمية تفاعلية مفتوحة المصدر لدراسة ثقافة المشاع المعرفي، رخص المشاع الإبداعي، وتطبيق الصلاحيات الخمس في التعليم الإلكتروني.</p>
+    <div class="author-pill">
+        إعداد: <strong>لينا عصام عبدالرحمن</strong> • بإشراف: <strong>الدكتور محمود حوامدة</strong><br>
+        ماجستير تكنولوجيا التعليم والتعلم الإلكتروني • جامعة القدس المفتوحة
+    </div>
+</header>
 
-<!-- 3 تعريف -->
-<div class="slide" data-title="التعريف">
-<div class="content"><h2>♿ ما هو الوصول الشامل؟</h2><span class="sub">Accessibility - إتاحة الوصول للجميع</span>
-<div class="big">الوصول الشامل يعني أن <b>أي شخص</b> يستطيع استخدام موقعك أو تطبيقك، بغض النظر عن قدراته الجسدية، أو عمره، أو جهازه، أو سرعة الإنترنت عنده.</div>
-<div class="tabs"><button class="tab active" onclick="showTab(event,'t1')">👁️ كفيف</button><button class="tab" onclick="showTab(event,'t2')">👂 أصم</button><button class="tab" onclick="showTab(event,'t3')">👴 كبير سن</button><button class="tab" onclick="showTab(event,'t4')">📱 إعاقة مؤقتة</button></div>
-<div id="t1" class="tab-content active"><b>شخص كفيف:</b> يستخدم قارئ شاشة. يحتاج وصفاً نصياً لكل صورة، وأزراراً واضحة، وتنقلاً كاملاً بلوحة المفاتيح.</div>
-<div id="t2" class="tab-content"><b>شخص أصم:</b> لا يسمع الفيديو. يحتاج ترجمة نصية (Subtitles) وترجمة لغة إشارة، وعدم الاعتماد على الصوت فقط للتنبيهات.</div>
-<div id="t3" class="tab-content"><b>كبير في السن:</b> يحتاج خطاً كبيراً، أزراراً كبيرة، تبايناً عالياً، وخطوات بسيطة بدون تعقيد.</div>
-<div id="t4" class="tab-content"><b>إعاقة مؤقتة:</b> يد مكسورة، شاشة مكسورة، شمس قوية، إنترنت ضعيف. الوصول الشامل يساعدنا جميعاً في يوم ما!</div>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
-</div>
+<!-- التنقل السريع -->
+<nav class="quick-nav">
+    <a href="#attribution">الحقوق والإسناد</a>
+    <a href="#five-rs">الصلاحيات الخمس (5Rs)</a>
+    <a href="#chooser">أداة اختيار الرخصة</a>
+    <a href="#units">الوحدات الدراسية</a>
+    <a href="#quiz">اختبر معلوماتك</a>
+    <a href="#repos">مستودعات OER</a>
+</nav>
 
-<!-- 4 لماذا -->
-<div class="slide" data-title="لماذا يهمنا">
-<div class="content"><h2>🌍 لماذا يهمنا؟ أرقام لا يمكن تجاهلها</h2><span class="sub">الوصول الشامل ليس رفاهية، هو حق وضرورة</span>
-<div class="grid">
-<div class="card" style="text-align:center"><div class="check">1.3 مليار</div><h3>شخص حول العالم</h3><p>لديهم إعاقة ما - حسب منظمة الصحة العالمية</p></div>
-<div class="card" style="text-align:center"><div class="check">71%</div><h3>يغادرون الموقع</h3><p>إذا واجهوا صعوبة في الوصول، ولا يعودون أبداً</p></div>
-<div class="card"><h3>✅ فوائد قانونية</h3><ul><li>تجنب الغرامات والقضايا</li><li>الالتزام بمعايير WCAG</li><li>مواقع حكومية وتعليمية ملزمة</li></ul></div>
-<div class="card"><h3>💰 فوائد تجارية</h3><ul><li>جمهور أكبر = مبيعات أكثر</li><li>تحسين SEO في جوجل</li><li>سمعة احترافية للجامعة</li></ul></div>
-</div>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
-</div>
+<main class="container">
 
-<!-- 5 WCAG -->
-<div class="slide" data-title="مبادئ WCAG">
-<div class="content"><h2>📏 المبادئ الأربعة WCAG</h2><span class="sub">اضغطي على أي مبدأ لتفاصيله</span>
-<div class="grid">
-<div class="card"><h3>1. قابل للإدراك 👁️ Perceivable</h3><p>هل يستطيع المستخدم رؤية أو سماع المحتوى؟<br>• نص بديل للصور<br>• تباين ألوان عالي<br>• ترجمة للفيديو</p></div>
-<div class="card"><h3>2. قابل للتشغيل ⌨️ Operable</h3><p>هل يستطيع التحكم بالموقع؟<br>• يعمل بالكيبورد كاملاً<br>• وقت كافي للقراءة<br>• لا يوجد محتوى وامض</p></div>
-<div class="card"><h3>3. قابل للفهم 🧠 Understandable</h3><p>هل المحتوى واضح؟<br>• لغة بسيطة<br>• تنقل متسق<br>• رسائل خطأ واضحة</p></div>
-<div class="card"><h3>4. متين 💪 Robust</h3><p>هل يعمل مع كل الأجهزة؟<br>• يعمل مع قارئات الشاشة<br>• كود نظيف<br>• يعمل على الجوال والكمبيوتر</p></div>
-</div>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
-</div>
+    <!-- 1. قسم الحقوق المحمي -->
+    <section id="attribution" class="attribution-box">
+        <div class="attribution-header">
+            <h2>🔒 حقوق صاحبة العمل الأصلي وشروط التعديل (CC BY 4.0)</h2>
+            <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank">
+                <img src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="CC BY 4.0">
+            </a>
+        </div>
+        <p style="font-size: 0.94rem;">
+            هذا المساق <strong>قابل للتعديل والترجمة والمزج</strong> بحرية، بشرط الحفاظ على الحق الأدبي لصاحبة العمل الأصلي وذكر المصدر عند إعادة النشر:
+        </p>
+        <div class="citation-text" id="citationText">
+            «مساق الموارد المفتوحة والمشاع» من إعداد لينا عصام عبدالرحمن، وبإشراف الدكتور محمود حوامدة (ماجستير تكنولوجيا التعليم والتعلم الإلكتروني - جامعة القدس المفتوحة)، مرخص بموجب رخصة المشاع الإبداعي: نسب المصنف 4.0 دولي (CC BY 4.0).
+        </div>
+        <button class="btn btn-primary" onclick="copyAttribution()" id="copyBtn">📋 نسخ صيغة الإسناد</button>
+    </section>
 
-<!-- 6 UX -->
-<div class="slide" data-title="تجربة المستخدم">
-<div class="content"><h2>✨ تجربة المستخدم UX</h2><span class="sub">الوصول الجيد = تجربة ممتازة للجميع</span>
-<div class="demo-box">
-<div class="demo bad"><h3>❌ موقع سيء</h3><p>خط صغير<br>ألوان باهتة<br>أزرار صغيرة<br>لا يعمل بالكيبورد</p><button style="font-size:10px;padding:4px;background:#ccc;border:none;border-radius:5px">زر صغير</button></div>
-<div class="demo good"><h3>✅ موقع ممتاز</h3><p>خط واضح<br>تباين عالي<br>أزرار كبيرة<br>يعمل للجميع</p><button style="font-size:15px;padding:10px 18px;background:#0B2C4A;color:#fff;border:none;border-radius:10px">زر واضح وسهل</button></div>
-</div>
-<div class="big" style="margin-top:12px"><b>الفرق بين UI و UX:</b><br>UI = شكل الزر ولونه | UX = شعورك عندما تكبس الزر، هل وجدت ما تريد بسرعة؟ الوصول الشامل يجعل الاثنين ممتازين.</div>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
-</div>
+    <!-- 2. مستكشف الصلاحيات الخمس التفاعلي -->
+    <h2 id="five-rs" class="section-title">مستكشف الصلاحيات الخمس للموارد المفتوحة (5Rs)</h2>
+    <div class="rs-tabs">
+        <button class="r-tab active" onclick="showR(0, this)">1. الاحتفاظ (Retain)</button>
+        <button class="r-tab" onclick="showR(1, this)">2. إعادة الاستخدام (Reuse)</button>
+        <button class="r-tab" onclick="showR(2, this)">3. المراجعة (Revise)</button>
+        <button class="r-tab" onclick="showR(3, this)">4. المزج (Remix)</button>
+        <button class="r-tab" onclick="showR(4, this)">5. إعادة التوزيع (Redistribute)</button>
+    </div>
+    <div class="r-display" id="rDisplay">
+        <h3>1. الاحتفاظ (Retain)</h3>
+        <p>الحق في عمل نسخ من المحتوى وامتلاكها والتحكم فيها بشكل دائم (مثل التنزيل والتخزين الشخصي على جهازك أو السحابة).</p>
+        <div class="r-example"><strong>مثال تطبيقي:</strong> تنزيل هذا المساق من GitHub والاحتفاظ بنسخة منه على حاسوبك لاستخدامها دون إنترنت.</div>
+    </div>
 
-<!-- 7 تجربة حية -->
-<div class="slide" data-title="تجربة حية">
-<div class="content"><h2>🧪 جربي بنفسك - تجربة تفاعلية حية</h2><span class="sub">هذه الأزرار شغالة فعلاً في هذا العرض</span>
-<p>جربي الآن من الشريط العلوي:</p>
-<ul style="line-height:2;padding-right:20px">
-<li><b>تكبير الخط +A:</b> هل لاحظتي كيف يكبر كل النص؟ هذا يساعد ضعاف البصر.</li>
-<li><b>الوضع الليلي 🌙:</b> يريح العين ويقلل إجهادها.</li>
-<li><b>اقرأ الشريحة 🔊:</b> سيقرأ الكمبيوتر الشريحة بصوت عالي - مثل قارئ الشاشة للمكفوفين.</li>
-</ul>
-<div style="margin-top:14px;text-align:center">
-<button class="btn" style="background:#0B2C4A;color:#fff;padding:12px 20px" onclick="alert('ممتاز! هذا الزر كبير وواضح، ويعمل باللمس وبالكيبورد - هذا هو الوصول الشامل')">جربي تكبسي عليّ 👆</button>
-<button class="btn" style="background:#C9A227;color:#fff;padding:12px 20px" onclick="document.body.style.fontSize='20px';alert('تم تكبير الخط!')">تكبير الخط الآن</button>
-</div>
-<div class="big" style="margin-top:14px">💡 <b>لاحظي:</b> عندما صممنا هذا العرض، فكرنا فيكي أنتِ أيضاً - لو كنتِ تعبانة، أو في الشمس، أو مستعجلة، ستجدين كل شيء واضحاً وسهلاً.</div>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
-</div>
+    <!-- 3. أداة اختيار رخصة المشاع الإبداعي -->
+    <h2 id="chooser" class="section-title">أداة اختيار رخصة المشاع الإبداعي التفاعلية</h2>
+    <div class="chooser-grid">
+        <div>
+            <div class="chooser-q">
+                <label for="qCommercial">1. هل تسمح بالاستخدام التجاري لعملك؟</label>
+                <select id="qCommercial" onchange="updateLicense()">
+                    <option value="yes">نعم، أسمح بالاستخدام التجاري</option>
+                    <option value="no">لا، للاستخدام غير التجاري فقط (NC)</option>
+                </select>
+            </div>
+            <div class="chooser-q">
+                <label for="qAdapt">2. هل تسمح للآخرين بتعديل عملك وتطويره؟</label>
+                <select id="qAdapt" onchange="updateLicense()">
+                    <option value="yes">نعم، أسمح بالتعديل بحرية</option>
+                    <option value="sa">نعم، بشرط مشاركة التعديل بنفس الرخصة (SA)</option>
+                    <option value="no">لا، يمنع التعديل أو الاشتقاق (ND)</option>
+                </select>
+            </div>
+        </div>
+        <div class="chooser-result">
+            <div style="font-size: 0.85rem; color: var(--muted);">الرخصة المناسبة لعملك:</div>
+            <div class="license-code" id="resCode">CC BY 4.0</div>
+            <div id="resName" style="font-weight: 700; margin-bottom: 0.4rem;">نسب المصنف 4.0 دولي</div>
+            <p id="resDesc" style="font-size: 0.9rem; color: var(--muted);">تسمح للآخرين بالنسخ والتعديل والتوزيع لأي غرض (حتى التجاري) بشرط نسب العمل إليك.</p>
+            <div id="resOer" style="margin-top: 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--green);">✅ متوافقة تماماً مع معايير الموارد التعليمية المفتوحة (OER).</div>
+        </div>
+    </div>
 
-<!-- 8 اختبار -->
-<div class="slide" data-title="الاختبار">
-<div class="content"><h2>🎯 اختبار سريع - هل فهمتِ؟</h2><span class="sub">اكبسي على الإجابة، وسيخبرك فوراً صح أم خطأ. نتيجتك: <span id="score">0 / 5</span></span>
-<div id="quiz"></div>
-<button class="btn" style="background:#C9A227;color:#fff;padding:10px 18px" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
-</div>
+    <!-- 4. الوحدات الدراسية ومتتبع التقدم -->
+    <h2 id="units" class="section-title">الوحدات الدراسية ومتتبع الإنجاز</h2>
+    <div class="progress-wrap">
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem;">
+            <span>نسبة إنجازك في المساق:</span>
+            <span id="progressText">0% (0 من 4 وحدات)</span>
+        </div>
+        <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressFill"></div>
+        </div>
+    </div>
 
-<!-- 9 أمثلة -->
-<div class="slide" data-title="أمثلة عملية">
-<div class="content"><h2>🛠️ أمثلة عملية من حياتنا</h2><span class="sub">كيف نطبق الوصول الشامل في مشاريعنا؟</span>
-<div class="grid">
-<div class="card"><h3>🎓 موقع جامعة</h3><p>• وصف لكل صورة<br>• فيديو محاضرة مع ترجمة<br>• نموذج تسجيل يعمل بالكيبورد</p></div>
-<div class="card"><h3>🛒 متجر إلكتروني</h3><p>• أزرار كبيرة "أضف للسلة"<br>• أسعار بخط واضح<br>• بحث بالصوت</p></div>
-<div class="card"><h3>🏥 تطبيق صحي</h3><p>• تنبيه دواء بالصوت والنص<br>• ألوان لا تعتمد على اللون فقط<br>• خط كبير لكبار السن</p></div>
-<div class="card"><h3>📱 هذا العرض نفسه!</h3><p>• يعمل على الجوال والكمبيوتر<br>• أزرار كبيرة<br>• قراءة صوتية<br>• وضع ليلي</p></div>
-</div>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><button class="next" onclick="nextSlide()">التالي →</button></div>
-</div>
+    <div class="unit-card">
+        <div class="unit-header">
+            <h3 data-editable>الوحدة 1: مدخل إلى الموارد المفتوحة والمشاع المعرفي</h3>
+            <label class="unit-check"><input type="checkbox" class="unit-cb" onchange="updateProgress()"> مكتمل</label>
+        </div>
+        <p data-editable>تعريف الموارد التعليمية المفتوحة (OER)، الفلسفة الكامنة وراء المشاع، وأثرها في تحقيق العدالة التعليمية وتقليل تكلفة التعليم.</p>
+    </div>
 
-<!-- 10 خاتمة -->
-<div class="slide" data-title="الخاتمة">
-<div class="content" style="text-align:center">
-<div style="font-size:50px">❤️</div>
-<h2 style="font-size:28px">التصميم للجميع، هو تصميم أفضل للجميع</h2>
-<p style="margin:12px 0;line-height:1.9">عندما نصمم لشخص كفيف، نحن نحسن التجربة لكل الناس.<br>عندما نكبر الخط، نحن نساعد الجميع على القراءة أسرع.<br><b>الوصول الشامل ليس إضافة، هو أساس الجودة.</b></p>
-<div class="names">
-<div class="name-card"><small>إعداد</small><b>لينا عصام عبدالرحمن</b></div>
-<div class="name-card"><small>إشراف</small><b>د. محمود حوامدة</b></div>
-</div>
-<div style="margin-top:18px">
-<button class="btn" style="background:var(--blue);color:#fff;padding:13px 24px;font-size:15px" onclick="goTo(0)">🔄 إعادة العرض من البداية</button>
-<button class="btn" style="background:var(--gold);color:#fff;padding:13px 24px;font-size:15px" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
-</div>
-<p style="margin-top:14px;font-size:13px;color:#888">شكراً لكم على حسن استماعكم • جامعة القدس المفتوحة • 2026</p>
-</div>
-<div class="nav"><button class="prev" onclick="prevSlide()">← السابق</button><span>انتهى العرض ✅</span></div>
-</div>
+    <div class="unit-card">
+        <div class="unit-header">
+            <h3 data-editable>الوحدة 2: الملكية الفكرية ورخص المشاع الإبداعي</h3>
+            <label class="unit-check"><input type="checkbox" class="unit-cb" onchange="updateProgress()"> مكتمل</label>
+        </div>
+        <p data-editable>الفرق بين حقوق النشر التقليدية (All Rights Reserved) والملك العام، وشرح عملي لعناصر الرخص الأربع (BY, SA, NC, ND).</p>
+    </div>
 
-</div>
+    <div class="unit-card">
+        <div class="unit-header">
+            <h3 data-editable>الوحدة 3: البحث، التقييم، والتوطين الثقافي</h3>
+            <label class="unit-check"><input type="checkbox" class="unit-cb" onchange="updateProgress()"> مكتمل</label>
+        </div>
+        <p data-editable>مهارات البحث في مستودعات OER العالمية، تطبيق معايير الجودة التربوية، وتكييف الموارد الأجنبية بما يناسب السياق العربي.</p>
+    </div>
 
-<div class="menu" id="menu"></div>
-<div class="footer">جامعة القدس المفتوحة • عمادة الدراسات العليا • لينا عصام عبدالرحمن • إشراف د. محمود حوامدة</div>
+    <div class="unit-card">
+        <div class="unit-header">
+            <h3 data-editable>الوحدة 4: التصميم التشاركي والنشر عبر GitHub</h3>
+            <label class="unit-check"><input type="checkbox" class="unit-cb" onchange="updateProgress()"> مكتمل</label>
+        </div>
+        <p data-editable>تطبيق عملي لإنشاء مورد تعليمي مفتوح، ترخيصه، واستضافته مجاناً عبر GitHub Pages مع إتاحة التعديل المسؤول.</p>
+    </div>
+
+    <!-- 5. الاختبار التفاعلي -->
+    <h2 id="quiz" class="section-title">اختبر معلوماتك (تقييم ذاتي فوري)</h2>
+    <div class="quiz-box">
+        <div class="quiz-q" data-answer="1">
+            <p>1. أي من الرموز التالية في رخص المشاع الإبداعي يمنع التعديل على العمل؟</p>
+            <div class="quiz-options">
+                <button class="quiz-opt" onclick="checkAnswer(this, 0)">أ) BY (نسب المصنف)</button>
+                <button class="quiz-opt" onclick="checkAnswer(this, 1)">ب) ND (منع الاشتقاق)</button>
+                <button class="quiz-opt" onclick="checkAnswer(this, 2)">ج) SA (الترخيص بالمثل)</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-q" data-answer="2">
+            <p>2. ما هي الصلاحية التي تتيح لك دمج موردين مفتوحين لإنتاج مورد تعليمي جديد؟</p>
+            <div class="quiz-options">
+                <button class="quiz-opt" onclick="checkAnswer(this, 0)">أ) الاحتفاظ (Retain)</button>
+                <button class="quiz-opt" onclick="checkAnswer(this, 1)">ب) إعادة التوزيع (Redistribute)</button>
+                <button class="quiz-opt" onclick="checkAnswer(this, 2)">ج) المزج (Remix)</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-q" data-answer="0">
+            <p>3. ما هو الشرط المشترك والإلزامي في جميع رخص المشاع الإبداعي الست؟</p>
+            <div class="quiz-options">
+                <button class="quiz-opt" onclick="checkAnswer(this, 0)">أ) نسب المصنف لصاحبه الأصلي (BY)</button>
+                <button class="quiz-opt" onclick="checkAnswer(this, 1)">ب) عدم الاستخدام التجاري (NC)</button>
+                <button class="quiz-opt" onclick="checkAnswer(this, 2)">ج) الترخيص بالمثل (SA)</button>
+            </div>
+            <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-score" id="quizScore">النتيجة: 0 من 3</div>
+    </div>
+
+    <!-- 6. دليل المستودعات -->
+    <h2 id="repos" class="section-title">مستودعات ومصادر مفتوحة موصى بها</h2>
+    <div class="repo-grid">
+        <div class="repo-card">
+            <div>
+                <h4>OER Commons</h4>
+                <p>أكبر مكتبة رقمية عالمية تضم آلاف المناهج وخطط الدروس المفتوحة.</p>
+            </div>
+            <a href="https://oercommons.org/" target="_blank">زيارة المستودع ↗</a>
+        </div>
+        <div class="repo-card">
+            <div>
+                <h4>منصة شمس (SHMS)</h4>
+                <p>الشبكة السعودية للموارد التعليمية المفتوحة باللغة العربية.</p>
+            </div>
+            <a href="https://shms.sa/" target="_blank">زيارة المنصة ↗</a>
+        </div>
+        <div class="repo-card">
+            <div>
+                <h4>Creative Commons</h4>
+                <p>الموقع الرسمي لمنظمة المشاع الإبداعي وأداة البحث عن الصور والملفات المفتوحة.</p>
+            </div>
+            <a href="https://creativecommons.org/" target="_blank">زيارة الموقع ↗</a>
+        </div>
+        <div class="repo-card">
+            <div>
+                <h4>MIT OpenCourseWare</h4>
+                <p>مساقات جامعية مفتوحة بالكامل من معهد ماساتشوستس للتكنولوجيا.</p>
+            </div>
+            <a href="https://ocw.mit.edu/" target="_blank">زيارة المستودع ↗</a>
+        </div>
+    </div>
+
+</main>
+
+<!-- التذييل المحمي -->
+<footer>
+    <p><strong>إعداد:</strong> لينا عصام عبدالرحمن | <strong>بإشراف:</strong> الدكتور محمود حوامدة</p>
+    <p style="margin-top: 0.3rem;">ماجستير تكنولوجيا التعليم والتعلم الإلكتروني — جامعة القدس المفتوحة © 2026</p>
+    <p style="margin-top: 0.5rem;">
+        مرخص بموجب <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank">رخصة المشاع الإبداعي: نسب المصنف 4.0 دولي (CC BY 4.0)</a> — قابل للتعديل مع حفظ حقوق المؤلفة.
+    </p>
+</footer>
 
 <script>
-let current=0; const slides=document.querySelectorAll('.slide'); let fontSize=16;
-let questions=[
-{q:"ما هو الوصول الشامل؟",opts:["تصميم للجميع فقط","تصميم يستطيع الجميع استخدامه بغض النظر عن قدراتهم","تصميم ألوان جميلة"],a:1},
-{q:"كم عدد الأشخاص ذوي الإعاقة حول العالم؟",opts:["100 مليون","1.3 مليار","10 مليون"],a:1},
-{q:"ما هو أول مبادئ WCAG؟",opts:["قابل للإدراك","سريع","ملون"],a:0},
-{q:"ماذا يحتاج الشخص الكفيف في الموقع؟",opts:["موسيقى","وصف نصي للصور وقارئ شاشة","فيديو فقط"],a:1},
-{q:"ما الفرق بين UX و UI؟",opts:["لا فرق","UI الشكل، UX الشعور والتجربة","UX هو اللون فقط"],a:1}
-];
-let score=0, answered={};
-function renderQuiz(){
-let h=''; questions.forEach((qq,i)=>{
-h+=`<div class="quiz-q"><b>${i+1}. ${qq.q}</b>`; qq.opts.forEach((o,j)=>{h+=`<button class="opt" id="q${i}o${j}" onclick="check(${i},${j},this)">${o}</button>`}); h+=`<div class="feedback" id="f${i}"></div></div>`;});
-document.getElementById('quiz').innerHTML=h;
-}
-function check(i,j,el){
-if(answered[i]) return; answered[i]=true;
-if(j===questions[i].a){el.classList.add('correct');document.getElementById('f'+i).innerHTML='✅ إجابة صحيحة! أحسنتِ';score++;}
-else{el.classList.add('wrong');document.getElementById('f'+i).innerHTML='❌ حاولي مرة أخرى في الإعادة، الإجابة الصحيحة: '+questions[i].opts[questions[i].a];document.getElementById('q'+i+'o'+questions[i].a).classList.add('correct');}
-document.getElementById('score').textContent=score+' / 5';
-if(Object.keys(answered).length===5) setTimeout(()=>alert('رائع! نتيجتك: '+score+' من 5 🎉'),300);
-}
-function resetQuiz(){score=0;answered={};document.getElementById('score').textContent='0 / 5';renderQuiz();}
-function showSlide(n){
-slides.forEach((s,i)=>s.classList.toggle('active',i===n));
-document.getElementById('progressBar').style.width=((n+1)/slides.length*100)+'%';
-document.querySelectorAll('.menu button').forEach((b,i)=>b.classList.toggle('active',i===n));
-window.scrollTo({top:0,behavior:'smooth'});
-}
-function nextSlide(){if(current<slides.length-1){current++;showSlide(current);}}
-function prevSlide(){if(current>0){current--;showSlide(current);}}
-function goTo(n){current=n;showSlide(n);}
-function showTab(e,id){
-document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
-e.target.classList.add('active');document.getElementById(id).classList.add('active');
-}
-function changeFont(d){fontSize+=d;document.body.style.fontSize=fontSize+'px';document.querySelectorAll('.content p, .content li, .card p').forEach(el=>el.style.fontSize=(14+d*2)+'px');}
-function toggleDark(){document.body.classList.toggle('dark');document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️ نهاري':'🌙 ليلي';}
-function speakSlide(){
-let txt=slides[current].innerText;let u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';speechSynthesis.cancel();speechSynthesis.speak(u);
-}
-document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft') nextSlide();if(e.key==='ArrowRight') prevSlide();});
-let menu=document.getElementById('menu');slides.forEach((s,i)=>{let b=document.createElement('button');b.textContent=(i+1)+'. '+s.dataset.title;b.onclick=()=>goTo(i);menu.appendChild(b);});
-renderQuiz();showSlide(0);
+    // 1. الوضع الليلي والنهاري
+    function toggleTheme() {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+        document.getElementById('themeBtn').textContent = isDark ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري';
+        localStorage.setItem('oer_theme', isDark ? 'light' : 'dark');
+    }
+    if (localStorage.getItem('oer_theme') === 'dark') toggleTheme();
+
+    // 2. التعديل المباشر والتنزيل
+    let editing = false;
+    function toggleEdit() {
+        editing = !editing;
+        document.body.classList.toggle('is-editing', editing);
+        document.querySelectorAll('[data-editable]').forEach(el => el.contentEditable = editing);
+        document.getElementById('toggleEditBtn').textContent = editing ? '✅ إنهاء التعديل' : '✏️ تفعيل التعديل المباشر';
+        document.getElementById('downloadBtn').style.display = editing ? 'inline-block' : 'none';
+    }
+    function downloadPage() {
+        toggleEdit();
+        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = 'index.html';
+        link.click();
+    }
+
+    // 3. نسخ صيغة الإسناد
+    function copyAttribution() {
+        const text = document.getElementById('citationText').innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const btn = document.getElementById('copyBtn');
+            btn.textContent = '✅ تم نسخ صيغة الإسناد';
+            setTimeout(() => btn.textContent = '📋 نسخ صيغة الإسناد', 2000);
+        });
+    }
+
+    // 4. مستكشف الصلاحيات الخمس 5Rs
+    const fiveRsData = [
+        { title: '1. الاحتفاظ (Retain)', desc: 'الحق في عمل نسخ من المحتوى وامتلاكها والتحكم فيها بشكل دائم (مثل التنزيل والتخزين الشخصي).', ex: 'تنزيل هذا المساق من GitHub والاحتفاظ بنسخة منه على حاسوبك لاستخدامها دون إنترنت.' },
+        { title: '2. إعادة الاستخدام (Reuse)', desc: 'الحق في استخدام المحتوى بطرق متعددة ومتنوعة دون قيود (في الصف، في مجموعة دراسية، أو في فيديو تعليمي).', ex: 'استخدام شرائح عرض مفتوحة من جامعة أخرى داخل محاضرتك الجامعية.' },
+        { title: '3. المراجعة (Revise)', desc: 'الحق في تعديل المحتوى وتكييفه وترجمته وتحديثه ليناسب احتياجات طلابك.', ex: 'ترجمة كتاب علمي مفتوح إلى اللغة العربية وإضافة أمثلة من البيئة الفلسطينية.' },
+        { title: '4. المزج (Remix)', desc: 'الحق في دمج المحتوى الأصلي مع محتوى مفتوح آخر لإنتاج عمل تعليمي جديد ومبتكر.', ex: 'دمج مقاطع فيديو تعليمية مفتوحة مع نصوص وتمارين تفاعلية لبناء وحدة دراسية جديدة.' },
+        { title: '5. إعادة التوزيع (Redistribute)', desc: 'الحق في مشاركة النسخ الأصلية أو النسخ التي قمت بمراجعتها ومزجها مع الآخرين.', ex: 'رفع نسختك المعدلة من هذا المساق على GitHub ليستخدمها طلاب ومعلمون آخرون.' }
+    ];
+    function showR(index, btn) {
+        document.querySelectorAll('.r-tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const item = fiveRsData[index];
+        document.getElementById('rDisplay').innerHTML = `
+            <h3>${item.title}</h3>
+            <p>${item.desc}</p>
+            <div class="r-example"><strong>مثال تطبيقي:</strong> ${item.ex}</div>
+        `;
+    }
+
+    // 5. أداة اختيار الرخصة التفاعلية
+    function updateLicense() {
+        const comm = document.getElementById('qCommercial').value;
+        const adapt = document.getElementById('qAdapt').value;
+        let code = 'CC BY', name = 'نسب المصنف', desc = 'تسمح للآخرين بالنسخ والتعديل والتوزيع لأي غرض بشرط نسب العمل إليك.', oer = true;
+
+        if (comm === 'no') { code += '-NC'; name += ' - غير تجاري'; }
+        if (adapt === 'sa') { code += '-SA'; name += ' - الترخيص بالمثل'; }
+        if (adapt === 'no') { code += '-ND'; name += ' - منع الاشتقاق'; oer = false; }
+
+        if (code === 'CC BY-SA') desc = 'تسمح بالتعديل والاستخدام التجاري، بشرط نسب العمل ومشاركة النسخ المعدلة بنفس الرخصة.';
+        if (code === 'CC BY-ND') desc = 'تسمح بالمشاركة والاستخدام التجاري للعمل كما هو دون أي تعديل، مع نسب العمل إليك.';
+        if (code === 'CC BY-NC') desc = 'تسمح بالتعديل والمشاركة للأغراض غير التجارية فقط، مع نسب العمل إليك.';
+        if (code === 'CC BY-NC-SA') desc = 'تسمح بالتعديل للأغراض غير التجارية فقط، مع نسب العمل ومشاركته بنفس الرخصة.';
+        if (code === 'CC BY-NC-ND') desc = 'أكثر الرخص تقييداً؛ تسمح بالتنزيل والمشاركة فقط دون تعديل ودون استخدام تجاري.';
+
+        document.getElementById('resCode').textContent = code + ' 4.0';
+        document.getElementById('resName').textContent = name + ' 4.0 دولي';
+        document.getElementById('resDesc').textContent = desc;
+        const oerEl = document.getElementById('resOer');
+        oerEl.textContent = oer ? '✅ متوافقة مع معايير الموارد التعليمية المفتوحة (OER).' : '⚠️ لا تُعد مورداً تعليمياً مفتوحاً كاملاً لأنها تمنع التعديل (ND).';
+        oerEl.style.color = oer ? 'var(--green)' : '#d97706';
+    }
+
+    // 6. متتبع التقدم في الوحدات
+    function updateProgress() {
+        const cbs = document.querySelectorAll('.unit-cb');
+        const checked = Array.from(cbs).filter(c => c.checked).length;
+        const pct = Math.round((checked / cbs.length) * 100);
+        document.getElementById('progressFill').style.width = pct + '%';
+        document.getElementById('progressText').textContent = `${pct}% (${checked} من ${cbs.length} وحدات)`;
+        localStorage.setItem('oer_progress', JSON.stringify(Array.from(cbs).map(c => c.checked)));
+    }
+    const savedProg = JSON.parse(localStorage.getItem('oer_progress') || '[]');
+    document.querySelectorAll('.unit-cb').forEach((cb, i) => { if (savedProg[i]) cb.checked = true; });
+    updateProgress();
+
+    // 7. الاختبار التفاعلي
+    let score = 0;
+    function checkAnswer(btn, choice) {
+        const qDiv = btn.closest('.quiz-q');
+        if (qDiv.dataset.answered) return;
+        qDiv.dataset.answered = 'true';
+        const correct = parseInt(qDiv.dataset.answer);
+        const fb = qDiv.querySelector('.quiz-feedback');
+
+        if (choice === correct) {
+            btn.classList.add('correct');
+            fb.textContent = '✅ إجابة صحيحة! أحسنت.';
+            fb.style.color = 'var(--green)';
+            score++;
+        } else {
+            btn.classList.add('wrong');
+            qDiv.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
+            fb.textContent = '❌ إجابة غير صحيحة؛ تم تمييز الإجابة الصحيحة باللون الأخضر.';
+            fb.style.color = '#ef4444';
+        }
+        document.getElementById('quizScore').textContent = `النتيجة: ${score} من 3`;
+    }
 </script>
+
 </body>
 </html>
