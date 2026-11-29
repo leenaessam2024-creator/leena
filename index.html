@@ -3,167 +3,276 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منظومة أفق | نظام إدارة المدرسة المتكامل</title>
+  <title>مدرسة عابود الثانوية المختلطة | المنظومة الرقمية المتكاملة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-2: #eef2f8;
-      --text: #182230;
-      --muted: #667085;
-      --border: #e4e7ec;
+      --bg: #f1f5f9;
+      --bg-mesh: radial-gradient(at 0% 0%, rgba(37, 99, 235, 0.08) 0px, transparent 50%),
+                 radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.08) 0px, transparent 50%);
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-solid: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: rgba(148, 163, 184, 0.22);
       --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --success: #059669;
-      --warning: #d97706;
-      --danger: #dc2626;
-      --radius: 14px;
-      --shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
+      --primary-2: #0ea5e9;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 18px;
+      --shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+      --glass-blur: blur(14px);
     }
 
     [data-theme="dark"] {
-      --bg: #0f172a;
-      --surface: #1e293b;
-      --surface-2: #273549;
+      --bg: #0b1120;
+      --bg-mesh: radial-gradient(at 0% 0%, rgba(56, 189, 248, 0.12) 0px, transparent 50%),
+                 radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.12) 0px, transparent 50%);
+      --surface: rgba(30, 41, 59, 0.78);
+      --surface-solid: #1e293b;
+      --surface-2: #0f172a;
       --text: #f8fafc;
       --muted: #94a3b8;
-      --border: #334155;
-      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --border: rgba(148, 163, 184, 0.16);
+      --shadow: 0 14px 35px -10px rgba(0, 0, 0, 0.45);
     }
 
-    [data-role="teacher"] { --primary: #4f46e5; --primary-hover: #4338ca; }
-    [data-role="student"] { --primary: #059669; --primary-hover: #047857; }
-    [data-role="admin"]   { --primary: #2563eb; --primary-hover: #1d4ed8; }
+    [data-role="admin"]   { --primary: #2563eb; --primary-2: #0ea5e9; --primary-soft: rgba(37, 99, 235, 0.12); }
+    [data-role="teacher"] { --primary: #6366f1; --primary-2: #a855f7; --primary-soft: rgba(99, 102, 241, 0.12); }
+    [data-role="student"] { --primary: #059669; --primary-2: #14b8a6; --primary-soft: rgba(5, 150, 105, 0.12); }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; transition: background .2s, color .2s; }
+    body {
+      background: var(--bg);
+      background-image: var(--bg-mesh);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      transition: background .25s, color .25s;
+    }
 
-    /* Topbar */
+    /* Glass Header */
     header {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--surface); border-bottom: 1px solid var(--border);
-      padding: 12px 24px; display: flex; flex-wrap: wrap; gap: 12px;
+      position: sticky; top: 0; z-index: 60;
+      background: var(--surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 26px;
+      display: flex; flex-wrap: wrap; gap: 14px;
       align-items: center; justify-content: space-between;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.15rem; }
-    .brand-badge {
-      width: 38px; height: 38px; border-radius: 10px; background: var(--primary);
-      color: #fff; display: grid; place-items: center; font-size: 1.1rem;
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 44px; height: 44px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; display: grid; place-items: center;
+      font-weight: 900; font-size: 1.25rem;
+      box-shadow: 0 8px 20px -6px var(--primary);
     }
+    .brand-title { font-weight: 800; font-size: 1.08rem; line-height: 1.2; }
+    .brand-sub { font-size: .78rem; color: var(--muted); font-weight: 600; }
+
     .role-switcher {
-      display: flex; background: var(--surface-2); padding: 4px; border-radius: 12px; gap: 4px;
+      display: flex; background: var(--surface-2); padding: 5px;
+      border-radius: 14px; border: 1px solid var(--border); gap: 4px;
     }
     .role-btn {
-      border: none; background: transparent; color: var(--muted); padding: 7px 14px;
-      border-radius: 9px; cursor: pointer; font-weight: 700; font-size: .9rem; transition: .2s;
+      border: none; background: transparent; color: var(--muted);
+      padding: 8px 16px; border-radius: 10px; cursor: pointer;
+      font-weight: 700; font-size: .88rem; transition: all .2s ease;
     }
-    .role-btn.active { background: var(--primary); color: #fff; }
+    .role-btn:hover { color: var(--text); }
+    .role-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; box-shadow: 0 6px 15px -5px var(--primary);
+    }
+
     .header-actions { display: flex; gap: 8px; align-items: center; }
 
-    /* Layout */
-    .app-shell { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 65px); }
+    /* Shell Layout */
+    .app-shell {
+      display: grid; grid-template-columns: 260px 1fr;
+      max-width: 1440px; margin: 0 auto; min-height: calc(100vh - 72px);
+    }
+
     aside {
-      background: var(--surface); border-left: 1px solid var(--border);
-      padding: 18px 12px; display: flex; flex-direction: column; gap: 6px;
+      padding: 22px 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .side-card {
+      background: var(--surface); backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 12px; box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: 6px;
+      position: sticky; top: 92px;
     }
     .nav-btn {
       width: 100%; text-align: right; border: none; background: transparent;
-      color: var(--text); padding: 11px 14px; border-radius: 10px; cursor: pointer;
-      font-weight: 600; font-size: .95rem; display: flex; align-items: center; gap: 10px;
-      transition: .15s;
+      color: var(--muted); padding: 12px 14px; border-radius: 12px; cursor: pointer;
+      font-weight: 700; font-size: .92rem; display: flex; align-items: center; gap: 10px;
+      transition: all .2s ease;
     }
-    .nav-btn:hover { background: var(--surface-2); }
-    .nav-btn.active { background: var(--primary); color: #fff; }
+    .nav-btn:hover { background: var(--primary-soft); color: var(--primary); transform: translateX(-3px); }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; box-shadow: 0 8px 18px -6px var(--primary);
+    }
+    .nav-icon { font-size: 1.05rem; width: 22px; text-align: center; }
 
-    main { padding: 24px; max-width: 1250px; width: 100%; margin: 0 auto; }
+    main { padding: 22px 24px 40px; width: 100%; }
 
-    /* Components */
-    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; border-radius: 22px; padding: 26px 28px;
+      margin-bottom: 22px; position: relative; overflow: hidden;
+      box-shadow: 0 16px 35px -12px var(--primary);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .hero::after {
+      content: ""; position: absolute; left: -40px; top: -40px;
+      width: 190px; height: 190px; border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12); pointer-events: none;
+    }
+    .hero h1 { font-size: 1.55rem; font-weight: 800; margin-bottom: 4px; }
+    .hero p { opacity: .92; font-size: .95rem; }
+    .hero-pill {
+      background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(8px);
+      padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .85rem;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+    }
+
+    /* Cards & Stats */
+    .grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 16px; margin-bottom: 22px; }
     .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+      background: var(--surface); backdrop-filter: var(--glass-blur);
+      border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow); transition: transform .2s ease;
     }
-    .stat-label { color: var(--muted); font-size: .88rem; margin-bottom: 6px; }
-    .stat-value { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+    .stat-card:hover { transform: translateY(-4px); }
+    .stat-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .stat-icon {
+      width: 40px; height: 40px; border-radius: 12px;
+      background: var(--primary-soft); color: var(--primary);
+      display: grid; place-items: center; font-size: 1.2rem;
+    }
+    .stat-label { color: var(--muted); font-size: .86rem; font-weight: 600; }
+    .stat-value { font-size: 1.85rem; font-weight: 900; color: var(--text); }
 
-    .section-header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-      gap: 12px; margin-bottom: 18px;
-    }
+    /* Progress Bar */
+    .progress-track { height: 10px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-top: 10px; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--primary-2)); border-radius: 999px; transition: width .4s ease; }
+
+    /* Buttons */
     .btn {
-      border: none; border-radius: 10px; padding: 9px 16px; font-weight: 700;
-      cursor: pointer; font-size: .9rem; transition: .15s; display: inline-flex;
-      align-items: center; gap: 6px;
+      border: none; border-radius: 12px; padding: 10px 18px; font-weight: 700;
+      cursor: pointer; font-size: .88rem; transition: all .2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-hover); }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-outline:hover { background: var(--surface-2); }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-sm { padding: 6px 11px; font-size: .82rem; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-2));
+      color: #fff; box-shadow: 0 6px 16px -6px var(--primary);
+    }
+    .btn-primary:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-outline { background: var(--surface-solid); border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-danger { background: rgba(239, 68, 68, 0.12); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-sm { padding: 7px 12px; font-size: .82rem; border-radius: 10px; }
 
-    /* Tables & Forms */
+    /* Section Header */
+    .section-header {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 12px; margin-bottom: 16px;
+    }
+    .section-header h2 { font-size: 1.25rem; font-weight: 800; }
+
+    /* Tables */
     .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; }
-    th, td { padding: 12px; text-align: right; border-bottom: 1px solid var(--border); font-size: .92rem; }
-    th { color: var(--muted); font-weight: 700; background: var(--surface-2); }
+    table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+    th { color: var(--muted); font-weight: 700; font-size: .84rem; padding: 8px 14px; text-align: right; }
+    td {
+      background: var(--surface-solid); padding: 14px; text-align: right;
+      font-size: .92rem; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+    }
+    td:first-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; }
+    td:last-child { border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; }
+
     .badge {
-      display: inline-block; padding: 3px 10px; border-radius: 999px;
-      font-size: .78rem; font-weight: 700;
+      display: inline-flex; align-items: center; padding: 4px 12px;
+      border-radius: 999px; font-size: .78rem; font-weight: 700;
     }
-    .badge-ok { background: rgba(5,150,105,.15); color: var(--success); }
-    .badge-warn { background: rgba(217,119,6,.15); color: var(--warning); }
-    .badge-err { background: rgba(220,38,38,.15); color: var(--danger); }
+    .badge-ok { background: rgba(16, 185, 129, 0.14); color: var(--success); }
+    .badge-warn { background: rgba(245, 158, 11, 0.15); color: var(--warning); }
+    .badge-err { background: rgba(239, 68, 68, 0.14); color: var(--danger); }
 
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    /* Forms */
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
     input, select, textarea {
-      width: 100%; padding: 10px 12px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--bg); color: var(--text);
-      font-size: .92rem; outline: none;
+      width: 100%; padding: 11px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2);
+      color: var(--text); font-size: .9rem; outline: none; transition: .2s;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--primary); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft);
+    }
 
-    /* File Dropzone */
+    /* Dropzone & Files */
     .dropzone {
-      border: 2px dashed var(--primary); border-radius: var(--radius);
-      padding: 26px; text-align: center; cursor: pointer; background: var(--surface-2);
-      transition: .2s; margin-bottom: 16px;
+      border: 2px dashed var(--primary); border-radius: 18px;
+      padding: 30px 20px; text-align: center; cursor: pointer;
+      background: var(--primary-soft); transition: .2s; margin-top: 14px;
+      font-weight: 700; color: var(--primary);
     }
-    .dropzone.dragover { background: rgba(37, 99, 235, 0.12); transform: scale(1.01); }
-    .file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+    .dropzone.dragover { transform: scale(1.01); background: rgba(37, 99, 235, 0.18); }
+    .file-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 16px; }
     .file-card {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: var(--shadow); transition: transform .2s;
     }
+    .file-card:hover { transform: translateY(-3px); }
     .file-meta { font-size: .8rem; color: var(--muted); }
 
     /* Modal */
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,.55);
-      display: none; place-items: center; z-index: 100; padding: 16px;
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(6px); display: none; place-items: center; z-index: 100; padding: 16px;
     }
     .modal-backdrop.open { display: grid; }
     .modal {
-      background: var(--surface); border-radius: var(--radius); width: 100%;
-      max-width: 720px; max-height: 88vh; overflow: auto; padding: 20px;
-      border: 1px solid var(--border);
+      background: var(--surface-solid); border-radius: 20px; width: 100%;
+      max-width: 760px; max-height: 88vh; overflow: auto; padding: 22px;
+      border: 1px solid var(--border); box-shadow: 0 25px 50px -12px rgba(0,0,0,.4);
     }
-    .preview-box img { max-width: 100%; border-radius: 10px; }
-    .preview-box iframe { width: 100%; height: 420px; border: none; border-radius: 10px; }
-    .preview-box pre { background: var(--surface-2); padding: 14px; border-radius: 10px; white-space: pre-wrap; }
+    .preview-box img { max-width: 100%; border-radius: 12px; }
+    .preview-box iframe { width: 100%; height: 440px; border: none; border-radius: 12px; }
+    .preview-box pre { background: var(--surface-2); padding: 14px; border-radius: 12px; white-space: pre-wrap; }
 
+    /* Footer */
+    footer {
+      text-align: center; padding: 18px; color: var(--muted);
+      font-size: .82rem; border-top: 1px solid var(--border); margin-top: 24px;
+    }
+
+    /* Toast */
     .toast {
-      position: fixed; bottom: 20px; left: 20px; background: #111827; color: #fff;
-      padding: 12px 18px; border-radius: 10px; font-weight: 600; z-index: 200;
-      opacity: 0; pointer-events: none; transition: .25s;
+      position: fixed; bottom: 22px; left: 22px; background: #0f172a; color: #fff;
+      padding: 12px 20px; border-radius: 14px; font-weight: 700; font-size: .88rem;
+      z-index: 200; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .25s;
+      box-shadow: 0 12px 24px rgba(0,0,0,.25);
     }
-    .toast.show { opacity: 1; }
+    .toast.show { opacity: 1; transform: translateY(0); }
 
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .app-shell { grid-template-columns: 1fr; }
-      aside { flex-direction: row; overflow-x: auto; border-left: none; border-bottom: 1px solid var(--border); }
+      aside { padding: 12px 16px 0; }
+      .side-card { flex-direction: row; overflow-x: auto; position: static; }
       .nav-btn { width: auto; white-space: nowrap; }
     }
   </style>
@@ -172,10 +281,10 @@
 
 <header>
   <div class="brand">
-    <div class="brand-badge">أ</div>
+    <div class="brand-logo">ع</div>
     <div>
-      <div>منظومة أفق المدرسية</div>
-      <div style="font-size:.75rem;color:var(--muted);font-weight:600" id="roleSubtitle">بوابة الإدارة والمرافق</div>
+      <div class="brand-title">مدرسة عابود الثانوية المختلطة</div>
+      <div class="brand-sub" id="roleSubtitle">بوابة الإدارة والمرافق</div>
     </div>
   </div>
 
@@ -186,17 +295,20 @@
   </div>
 
   <div class="header-actions">
-    <button class="btn btn-outline btn-sm" onclick="toggleTheme()">الوضع الليلي</button>
-    <button class="btn btn-outline btn-sm" onclick="resetDemoData()">إعادة ضبط البيانات</button>
+    <button class="btn btn-outline btn-sm" id="themeBtn" onclick="toggleTheme()">🌙 ليلي</button>
+    <button class="btn btn-outline btn-sm" onclick="resetDemoData()">إعادة ضبط</button>
   </div>
 </header>
 
 <div class="app-shell">
-  <aside id="sidebar"></aside>
+  <aside><div class="side-card" id="sidebar"></div></aside>
   <main id="mainContent"></main>
 </div>
 
-<!-- Preview Modal -->
+<footer>
+  منظومة <strong>مدرسة عابود الثانوية المختلطة</strong> الرقمية — متاحة للنشر والتطوير عبر GitHub Pages
+</footer>
+
 <div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closeModal()">
   <div class="modal">
     <div class="section-header">
@@ -210,35 +322,34 @@
 <div class="toast" id="toast"></div>
 
 <script>
-  /* ================= 1. التخزين المحلي (localStorage) ================= */
-  const STORAGE_KEY = 'ofoq_school_github_v1';
+  const STORAGE_KEY = 'aboud_secondary_school_v2';
 
   const defaultData = {
     students: [
-      { id: 1, name: 'يامن خالد العمري', grade: 'السابع أ', attendance: 'حاضر', gpa: 94 },
-      { id: 2, name: 'سارة محمود الخطيب', grade: 'السابع أ', attendance: 'حاضر', gpa: 98 },
-      { id: 3, name: 'عمر رائد منصور', grade: 'الثامن ب', attendance: 'غائب', gpa: 86 }
+      { id: 1, name: 'يامن خالد العمري', grade: 'العاشر أ', attendance: 'حاضر', gpa: 95 },
+      { id: 2, name: 'سارة محمود الخطيب', grade: 'الحادي عشر علمي', attendance: 'حاضر', gpa: 98 },
+      { id: 3, name: 'عمر رائد منصور', grade: 'الثاني عشر أدبي', attendance: 'غائب', gpa: 88 }
     ],
     staff: [
-      { id: 1, name: 'أ. طارق السالم', role: 'معلم علوم', dept: 'الهيئة التدريسية', status: 'على رأس عمله' },
-      { id: 2, name: 'أ. ريم عبدالله', role: 'مرشدة تربوية', dept: 'الإرشاد', status: 'على رأس عملها' },
-      { id: 3, name: 'م. سامي حداد', role: 'فني مختبرات', dept: 'المرافق والصيانة', status: 'على رأس عمله' }
+      { id: 1, name: 'أ. طارق السالم', role: 'معلم الفيزياء والعلوم', dept: 'الهيئة التدريسية', status: 'على رأس عمله' },
+      { id: 2, name: 'أ. ريم عبدالله', role: 'مرشدة تربوية', dept: 'الإرشاد الطلابي', status: 'على رأس عملها' },
+      { id: 3, name: 'م. سامي حداد', role: 'مشرف المختبرات والحاسوب', dept: 'المرافق والتقنية', status: 'على رأس عمله' }
     ],
     facilities: [
-      { id: 1, name: 'مختبر الحاسوب الذكي', capacity: 28, status: 'متاح' },
-      { id: 2, name: 'مختبر العلوم', capacity: 24, status: 'محجوز' },
-      { id: 3, name: 'المكتبة المركزية', capacity: 45, status: 'متاح' },
-      { id: 4, name: 'القاعة الرياضية', capacity: 60, status: 'صيانة' }
+      { id: 1, name: 'مختبر الحاسوب والبرمجة', capacity: 30, status: 'متاح' },
+      { id: 2, name: 'مختبر العلوم والفيزياء', capacity: 25, status: 'محجوز' },
+      { id: 3, name: 'المكتبة المدرسية', capacity: 45, status: 'متاح' },
+      { id: 4, name: 'الملعب والساحة الرياضية', capacity: 80, status: 'صيانة' }
     ],
     lessons: [
-      { id: 1, title: 'المسافة والإزاحة والسرعة المتوسطة', subject: 'العلوم', summary: 'شرح مفاهيم الحركة الانتقالية مع أمثلة تطبيقية.', completed: false },
-      { id: 2, title: 'الأعداد الصحيحة والعمليات عليها', subject: 'الرياضيات', summary: 'قواعد الجمع والطرح والضرب للأعداد السالبة والموجبة.', completed: true }
+      { id: 1, title: 'المسافة والإزاحة والسرعة المتوسطة', subject: 'الفيزياء', summary: 'شرح مفاهيم الحركة الانتقالية مع أمثلة وتمارين تطبيقية.', completed: false },
+      { id: 2, title: 'مبادئ البرمجة وتصميم المواقع', subject: 'التكنولوجيا', summary: 'بناء صفحات ويب تفاعلية حديثة باستخدام HTML و CSS.', completed: true }
     ],
     assignments: [
-      { id: 1, title: 'ورقة عمل الحركة الانتقالية', subject: 'العلوم', due: '2026-12-05', submission: '', grade: null }
+      { id: 1, title: 'ورقة عمل الحركة والسرعة المتوسطة', subject: 'الفيزياء', due: '2026-12-06', submission: '', grade: null }
     ],
     messages: [
-      { id: 1, from: 'المعلم', text: 'أهلاً بكم أعزائي الطلبة، يرجى مراجعة ورقة العمل قبل يوم الخميس.' }
+      { id: 1, from: 'إدارة مدرسة عابود الثانوية المختلطة', text: 'مرحباً بكم في العام الدراسي الجديد، نتمنى لجميع الطلبة والمعلمين عاماً حافلاً بالتميز.' }
     ]
   };
 
@@ -246,31 +357,23 @@
   let currentRole = 'admin';
   let currentTab = 'dashboard';
 
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   function showToast(msg) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
+    t.textContent = msg; t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2600);
   }
 
-  /* ================= 2. تخزين الملفات الحقيقي (IndexedDB) ================= */
+  /* IndexedDB File Storage */
   const FileStore = {
-    dbName: 'OfoqSchoolFilesDB',
-    storeName: 'files',
-    db: null,
+    dbName: 'AboudSchoolFilesDB', storeName: 'files', db: null,
     async init() {
       if (this.db) return this.db;
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(this.dbName, 1);
         req.onupgradeneeded = e => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains(this.storeName)) {
-            db.createObjectStore(this.storeName, { keyPath: 'id' });
-          }
+          if (!db.objectStoreNames.contains(this.storeName)) db.createObjectStore(this.storeName, { keyPath: 'id' });
         };
         req.onsuccess = e => { this.db = e.target.result; resolve(this.db); };
         req.onerror = () => reject(req.error);
@@ -279,14 +382,9 @@
     async add(file, category, owner) {
       const db = await this.init();
       const record = {
-        id: Date.now() + Math.random(),
-        name: file.name,
-        type: file.type || 'application/octet-stream',
-        size: file.size,
-        category,
-        owner,
-        date: new Date().toLocaleDateString('ar-EG'),
-        blob: file
+        id: Date.now() + Math.random(), name: file.name,
+        type: file.type || 'application/octet-stream', size: file.size,
+        category, owner, date: new Date().toLocaleDateString('ar-EG'), blob: file
       };
       return new Promise((resolve, reject) => {
         const tx = db.transaction(this.storeName, 'readwrite');
@@ -315,110 +413,108 @@
     }
   };
 
-  /* ================= 3. التنقل والأدوار ================= */
   const roleMenus = {
     admin: [
-      { id: 'dashboard', label: 'لوحة القيادة' },
-      { id: 'students', label: 'شؤون الطلاب' },
-      { id: 'staff', label: 'المعلمون والموظفون' },
-      { id: 'facilities', label: 'المرافق والصيانة' },
-      { id: 'files', label: 'مكتبة الملفات والوثائق' }
+      { id: 'dashboard', icon: '📊', label: 'لوحة القيادة' },
+      { id: 'students', icon: '🎓', label: 'شؤون الطلبة' },
+      { id: 'staff', icon: '👩‍🏫', label: 'المعلمون والموظفون' },
+      { id: 'facilities', icon: '🏫', label: 'المرافق والصيانة' },
+      { id: 'files', icon: '📁', label: 'أرشيف الملفات' }
     ],
     teacher: [
-      { id: 'dashboard', label: 'لوحة المعلم' },
-      { id: 'lessons', label: 'إدارة الدروس' },
-      { id: 'assignments', label: 'الواجبات والتصحيح' },
-      { id: 'files', label: 'رفع أوراق العمل والمصادر' },
-      { id: 'messages', label: 'التواصل الصفي' }
+      { id: 'dashboard', icon: '📊', label: 'لوحة المعلم' },
+      { id: 'lessons', icon: '📚', label: 'إدارة الدروس' },
+      { id: 'assignments', icon: '📝', label: 'الواجبات والتصحيح' },
+      { id: 'files', icon: '☁️', label: 'رفع أوراق العمل' },
+      { id: 'messages', icon: '💬', label: 'التواصل الصفي' }
     ],
     student: [
-      { id: 'dashboard', label: 'لوحة الطالب' },
-      { id: 'lessons', label: 'مكتبة الدروس' },
-      { id: 'assignments', label: 'واجباتي وتسليماتها' },
-      { id: 'files', label: 'الملفات والمصادر التعليمية' },
-      { id: 'messages', label: 'الرسائل مع المعلم' }
+      { id: 'dashboard', icon: '✨', label: 'لوحة الطالب' },
+      { id: 'lessons', icon: '📖', label: 'مكتبة الدروس' },
+      { id: 'assignments', icon: '✍️', label: 'واجباتي وتسليماتها' },
+      { id: 'files', icon: '📂', label: 'المصادر والملفات' },
+      { id: 'messages', icon: '💬', label: 'الرسائل والإعلانات' }
     ]
   };
 
   const roleTitles = {
     admin: 'بوابة الإدارة والمرافق',
-    teacher: 'بوابة المعلم',
-    student: 'بوابة الطالب'
+    teacher: 'بوابة الهيئة التدريسية',
+    student: 'بوابة الطلبة التفاعلية'
   };
 
   function switchRole(role) {
-    currentRole = role;
-    currentTab = 'dashboard';
+    currentRole = role; currentTab = 'dashboard';
     document.body.setAttribute('data-role', role);
     document.getElementById('roleSubtitle').textContent = roleTitles[role];
-    document.querySelectorAll('.role-btn').forEach((btn, idx) => {
-      const roles = ['admin', 'teacher', 'student'];
-      btn.classList.toggle('active', roles[idx] === role);
-    });
-    renderSidebar();
-    renderView();
+    document.querySelectorAll('.role-btn').forEach((btn, i) => btn.classList.toggle('active', ['admin','teacher','student'][i] === role));
+    renderSidebar(); renderView();
   }
 
-  function switchTab(tabId) {
-    currentTab = tabId;
-    renderSidebar();
-    renderView();
-  }
+  function switchTab(tabId) { currentTab = tabId; renderSidebar(); renderView(); }
 
   function renderSidebar() {
-    const sb = document.getElementById('sidebar');
-    sb.innerHTML = roleMenus[currentRole].map(item => `
+    document.getElementById('sidebar').innerHTML = roleMenus[currentRole].map(item => `
       <button class="nav-btn ${currentTab === item.id ? 'active' : ''}" onclick="switchTab('${item.id}')">
-        <span>${item.label}</span>
+        <span class="nav-icon">${item.icon}</span><span>${item.label}</span>
       </button>
     `).join('');
   }
 
-  /* ================= 4. عرض الصفحات ================= */
   async function renderView() {
     const main = document.getElementById('mainContent');
 
     if (currentTab === 'dashboard') {
       const files = await FileStore.getAll();
-      const completedLessons = state.lessons.filter(l => l.completed).length;
+      const done = state.lessons.filter(l => l.completed).length;
+      const pct = state.lessons.length ? Math.round((done / state.lessons.length) * 100) : 0;
+
       main.innerHTML = `
-        <div class="section-header"><h2>${roleTitles[currentRole]} — نظرة عامة</h2></div>
-        <div class="grid-stats">
-          <div class="card"><div class="stat-label">إجمالي الطلاب</div><div class="stat-value">${state.students.length}</div></div>
-          <div class="card"><div class="stat-label">الكادر التعليمي والإداري</div><div class="stat-value">${state.staff.length}</div></div>
-          <div class="card"><div class="stat-label">المرافق المدرسية</div><div class="stat-value">${state.facilities.length}</div></div>
-          <div class="card"><div class="stat-label">الدروس المنجزة</div><div class="stat-value">${completedLessons}/${state.lessons.length}</div></div>
-          <div class="card"><div class="stat-label">الملفات المرفوعة</div><div class="stat-value">${files.length}</div></div>
+        <div class="hero">
+          <div>
+            <h1>أهلاً بك في مدرسة عابود الثانوية المختلطة</h1>
+            <p>${roleTitles[currentRole]} — بيئة تعليمية وإدارية رقمية متكاملة</p>
+          </div>
+          <div class="hero-pill">العام الدراسي 2026 / 2027</div>
         </div>
+
+        <div class="grid-stats">
+          <div class="card stat-card"><div class="stat-top"><span class="stat-label">إجمالي الطلبة</span><div class="stat-icon">🎓</div></div><div class="stat-value">${state.students.length}</div></div>
+          <div class="card stat-card"><div class="stat-top"><span class="stat-label">الهيئة التدريسية والإدارية</span><div class="stat-icon">👩‍🏫</div></div><div class="stat-value">${state.staff.length}</div></div>
+          <div class="card stat-card"><div class="stat-top"><span class="stat-label">المرافق المدرسية</span><div class="stat-icon">🏫</div></div><div class="stat-value">${state.facilities.length}</div></div>
+          <div class="card stat-card"><div class="stat-top"><span class="stat-label">الملفات المرفوعة</span><div class="stat-icon">📁</div></div><div class="stat-value">${files.length}</div></div>
+        </div>
+
         <div class="card">
-          <h3 style="margin-bottom:10px">حالة التزامن والنظام</h3>
-          <p style="color:var(--muted);line-height:1.8">
-            جميع البيانات تُحفظ فورياً في المتصفح (<code>localStorage</code>) بينما تُخزّن الملفات المرفوعة (PDF، صور، Word، نصوص) فعلياً داخل قاعدة بيانات المتصفح (<code>IndexedDB</code>). يمكنك التبديل بين بوابة الإدارة والمعلم والطالب من الشريط العلوي لمشاهدة التحديثات لحظياً.
-          </p>
+          <div class="section-header" style="margin-bottom:6px">
+            <h3>مؤشر إنجاز الدروس التعليمية</h3>
+            <span class="badge badge-ok">${pct}% مكتمل (${done} من ${state.lessons.length})</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         </div>
       `;
     }
 
     else if (currentTab === 'students') {
       main.innerHTML = `
-        <div class="section-header"><h2>إدارة شؤون الطلاب</h2></div>
+        <div class="section-header"><h2>إدارة شؤون الطلبة</h2></div>
         <div class="card" style="margin-bottom:18px">
           <form onsubmit="addStudent(event)" class="form-grid">
-            <input id="stName" placeholder="اسم الطالب الثلاثي" required />
-            <input id="stGrade" placeholder="الصف والشعبة (مثال: السابع أ)" required />
+            <input id="stName" placeholder="اسم الطالب/ة الثلاثي" required />
+            <input id="stGrade" placeholder="الصف والشعبة (مثال: العاشر أ)" required />
             <input id="stGpa" type="number" min="0" max="100" placeholder="المعدل %" required />
-            <button class="btn btn-primary" type="submit">إضافة طالب</button>
+            <button class="btn btn-primary" type="submit">+ إضافة طالب</button>
           </form>
         </div>
-        <div class="card table-wrap">
+        <div class="table-wrap">
           <table>
-            <thead><tr><th>الاسم</th><th>الصف</th><th>المعدل</th><th>الحضور</th><th>إجراء</th></tr></thead>
+            <thead><tr><th>الاسم</th><th>الصف</th><th>المعدل</th><th>الحضور</th><th>إجراءات</th></tr></thead>
             <tbody>
               ${state.students.map(s => `
                 <tr>
                   <td><strong>${s.name}</strong></td>
                   <td>${s.grade}</td>
-                  <td>${s.gpa}%</td>
+                  <td><strong>${s.gpa}%</strong></td>
                   <td><span class="badge ${s.attendance==='حاضر'?'badge-ok':'badge-err'}">${s.attendance}</span></td>
                   <td>
                     <button class="btn btn-outline btn-sm" onclick="toggleAttendance(${s.id})">تبديل الحضور</button>
@@ -434,24 +530,22 @@
 
     else if (currentTab === 'staff') {
       main.innerHTML = `
-        <div class="section-header"><h2>إدارة المعلمين والموظفين</h2></div>
+        <div class="section-header"><h2>المعلمون والموظفون</h2></div>
         <div class="card" style="margin-bottom:18px">
           <form onsubmit="addStaff(event)" class="form-grid">
-            <input id="sfName" placeholder="اسم الموظف أو المعلم" required />
-            <input id="sfRole" placeholder="المسمى الوظيفي" required />
+            <input id="sfName" placeholder="الاسم الكامل" required />
+            <input id="sfRole" placeholder="التخصص أو المسمى الوظيفي" required />
             <input id="sfDept" placeholder="القسم" required />
-            <button class="btn btn-primary" type="submit">إضافة سجل</button>
+            <button class="btn btn-primary" type="submit">+ إضافة كادر</button>
           </form>
         </div>
-        <div class="card table-wrap">
+        <div class="table-wrap">
           <table>
             <thead><tr><th>الاسم</th><th>المسمى الوظيفي</th><th>القسم</th><th>الحالة</th><th>إجراء</th></tr></thead>
             <tbody>
               ${state.staff.map(m => `
                 <tr>
-                  <td><strong>${m.name}</strong></td>
-                  <td>${m.role}</td>
-                  <td>${m.dept}</td>
+                  <td><strong>${m.name}</strong></td><td>${m.role}</td><td>${m.dept}</td>
                   <td><span class="badge badge-ok">${m.status}</span></td>
                   <td><button class="btn btn-danger btn-sm" onclick="deleteItem('staff', ${m.id})">حذف</button></td>
                 </tr>
@@ -464,21 +558,17 @@
 
     else if (currentTab === 'facilities') {
       main.innerHTML = `
-        <div class="section-header"><h2>إدارة المرافق والصيانة</h2></div>
-        <div class="card table-wrap">
+        <div class="section-header"><h2>المرافق المدرسية والصيانة</h2></div>
+        <div class="table-wrap">
           <table>
-            <thead><tr><th>المرفق</th><th>السعة</th><th>الحالة</th><th>تحديث الحالة</th></tr></thead>
+            <thead><tr><th>المرفق</th><th>السعة الاستيعابية</th><th>الحالة الحالية</th><th>تحديث</th></tr></thead>
             <tbody>
               ${state.facilities.map(f => `
                 <tr>
                   <td><strong>${f.name}</strong></td>
                   <td>${f.capacity} فرد</td>
-                  <td>
-                    <span class="badge ${f.status==='متاح'?'badge-ok':f.status==='محجوز'?'badge-warn':'badge-err'}">${f.status}</span>
-                  </td>
-                  <td>
-                    <button class="btn btn-outline btn-sm" onclick="cycleFacility(${f.id})">تغيير الحالة</button>
-                  </td>
+                  <td><span class="badge ${f.status==='متاح'?'badge-ok':f.status==='محجوز'?'badge-warn':'badge-err'}">${f.status}</span></td>
+                  <td><button class="btn btn-outline btn-sm" onclick="cycleFacility(${f.id})">تغيير الحالة</button></td>
                 </tr>
               `).join('')}
             </tbody>
@@ -495,21 +585,20 @@
             <form onsubmit="addLesson(event)" class="form-grid">
               <input id="lsTitle" placeholder="عنوان الدرس" required />
               <input id="lsSubject" placeholder="المادة الدراسية" required />
-              <input id="lsSummary" placeholder="ملخص قصير للدرس" required />
-              <button class="btn btn-primary" type="submit">نشر الدرس</button>
+              <input id="lsSummary" placeholder="وصف مختصر للدرس" required />
+              <button class="btn btn-primary" type="submit">+ نشر الدرس</button>
             </form>
           </div>
         ` : ''}
         <div class="file-grid">
           ${state.lessons.map(l => `
             <div class="card">
-              <span class="badge badge-ok" style="margin-bottom:8px">${l.subject}</span>
+              <span class="badge badge-ok" style="margin-bottom:10px">${l.subject}</span>
               <h3 style="margin-bottom:6px">${l.title}</h3>
-              <p style="color:var(--muted);font-size:.9rem;margin-bottom:14px">${l.summary}</p>
+              <p style="color:var(--muted);font-size:.9rem;margin-bottom:16px">${l.summary}</p>
               ${currentRole === 'student'
                 ? `<button class="btn ${l.completed?'btn-outline':'btn-primary'} btn-sm" onclick="toggleLesson(${l.id})">${l.completed ? 'مكتمل ✓' : 'تحديد كمكتمل'}</button>`
-                : `<button class="btn btn-danger btn-sm" onclick="deleteItem('lessons', ${l.id})">حذف الدرس</button>`
-              }
+                : `<button class="btn btn-danger btn-sm" onclick="deleteItem('lessons', ${l.id})">حذف الدرس</button>`}
             </div>
           `).join('')}
         </div>
@@ -518,31 +607,31 @@
 
     else if (currentTab === 'assignments') {
       main.innerHTML = `
-        <div class="section-header"><h2>الواجبات المنزلية</h2></div>
+        <div class="section-header"><h2>الواجبات والتقييمات</h2></div>
         ${currentRole === 'teacher' ? `
           <div class="card" style="margin-bottom:18px">
             <form onsubmit="addAssignment(event)" class="form-grid">
               <input id="asTitle" placeholder="عنوان الواجب" required />
               <input id="asSubject" placeholder="المادة" required />
               <input id="asDue" type="date" required />
-              <button class="btn btn-primary" type="submit">إنشاء واجب</button>
+              <button class="btn btn-primary" type="submit">+ إنشاء واجب</button>
             </form>
           </div>
         ` : ''}
         <div style="display:grid;gap:14px">
           ${state.assignments.map(a => `
             <div class="card">
-              <div class="section-header" style="margin-bottom:8px">
-                <div><strong>${a.title}</strong> — <span style="color:var(--muted)">${a.subject} (آخر موعد: ${a.due})</span></div>
-                ${a.grade !== null ? `<span class="badge badge-ok">الدرجة: ${a.grade}/10</span>` : `<span class="badge badge-warn">قيد المتابعة</span>`}
+              <div class="section-header" style="margin-bottom:10px">
+                <div><strong>${a.title}</strong> — <span style="color:var(--muted)">${a.subject} (التسليم: ${a.due})</span></div>
+                ${a.grade !== null ? `<span class="badge badge-ok">العلامة: ${a.grade}/10</span>` : `<span class="badge badge-warn">قيد المتابعة</span>`}
               </div>
               ${currentRole === 'student' ? `
                 <textarea id="sub_${a.id}" rows="2" placeholder="اكتب إجابتك هنا...">${a.submission || ''}</textarea>
-                <button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="submitAssignment(${a.id})">تسليم الإجابة</button>
+                <button class="btn btn-primary btn-sm" style="margin-top:10px" onclick="submitAssignment(${a.id})">تسليم الإجابة</button>
               ` : `
                 <p style="margin:8px 0;color:var(--muted)"><strong>إجابة الطالب:</strong> ${a.submission || 'لم يتم التسليم بعد'}</p>
                 <div style="display:flex;gap:8px;max-width:260px">
-                  <input id="grd_${a.id}" type="number" min="0" max="10" placeholder="الدرجة من 10" value="${a.grade ?? ''}" />
+                  <input id="grd_${a.id}" type="number" min="0" max="10" placeholder="العلامة من 10" value="${a.grade ?? ''}" />
                   <button class="btn btn-primary btn-sm" onclick="gradeAssignment(${a.id})">رصد</button>
                 </div>
               `}
@@ -555,27 +644,27 @@
     else if (currentTab === 'files') {
       const files = await FileStore.getAll();
       main.innerHTML = `
-        <div class="section-header"><h2>مركز رفع ومشاركة الملفات</h2></div>
+        <div class="section-header"><h2>مركز الملفات والمصادر التعليمية</h2></div>
         <div class="card" style="margin-bottom:18px">
           <div class="form-grid">
             <select id="fileCategory">
               <option value="أوراق عمل">أوراق عمل</option>
               <option value="شروحات وعروض">شروحات وعروض</option>
-              <option value="تسليمات طلاب">تسليمات طلاب</option>
-              <option value="وثائق إدارية">وثائق إدارية</option>
+              <option value="تسليمات طلبة">تسليمات طلبة</option>
+              <option value="وثائق مدرسية">وثائق مدرسية</option>
             </select>
             <input type="file" id="fileInput" multiple onchange="handleFiles(this.files)" />
           </div>
-          <div class="dropzone" id="dropzone"
+          <div class="dropzone"
                ondragover="event.preventDefault(); this.classList.add('dragover')"
                ondragleave="this.classList.remove('dragover')"
                ondrop="event.preventDefault(); this.classList.remove('dragover'); handleFiles(event.dataTransfer.files)"
                onclick="document.getElementById('fileInput').click()">
-            اسحب الملفات وأفلتها هنا أو انقر لاختيار ملفات (PDF، صور، Word، نصوص...)
+            ☁️ اسحب الملفات وأفلتها هنا أو انقر للرفع (PDF، صور، Word، نصوص)
           </div>
         </div>
         <div class="file-grid">
-          ${files.length === 0 ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">لا توجد ملفات مرفوعة بعد.</div>` : files.map(f => `
+          ${files.length === 0 ? `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted)">لا توجد ملفات مرفوعة حالياً.</div>` : files.map(f => `
             <div class="file-card">
               <span class="badge badge-ok" style="align-self:flex-start">${f.category}</span>
               <strong style="word-break:break-word">${f.name}</strong>
@@ -593,18 +682,18 @@
 
     else if (currentTab === 'messages') {
       main.innerHTML = `
-        <div class="section-header"><h2>الرسائل والإعلانات الصفية</h2></div>
+        <div class="section-header"><h2>الرسائل والإعلانات المدرسية</h2></div>
         <div class="card" style="margin-bottom:16px">
           <form onsubmit="sendMessage(event)" style="display:flex;gap:10px">
-            <input id="msgText" placeholder="اكتب رسالة أو استفساراً..." required />
+            <input id="msgText" placeholder="اكتب رسالة أو إعلاناً..." required />
             <button class="btn btn-primary" type="submit">إرسال</button>
           </form>
         </div>
-        <div style="display:grid;gap:10px">
+        <div style="display:grid;gap:12px">
           ${state.messages.map(m => `
             <div class="card">
-              <strong style="color:var(--primary)">${m.from}:</strong>
-              <p style="margin-top:4px">${m.text}</p>
+              <strong style="color:var(--primary)">${m.from}</strong>
+              <p style="margin-top:6px;line-height:1.7">${m.text}</p>
             </div>
           `).join('')}
         </div>
@@ -612,149 +701,49 @@
     }
   }
 
-  /* ================= 5. العمليات التفاعلية ================= */
-  function addStudent(e) {
-    e.preventDefault();
-    state.students.unshift({
-      id: Date.now(), name: stName.value, grade: stGrade.value, gpa: Number(stGpa.value), attendance: 'حاضر'
-    });
-    saveState(); renderView(); showToast('تمت إضافة الطالب بنجاح');
-  }
+  /* Actions */
+  function addStudent(e) { e.preventDefault(); state.students.unshift({ id: Date.now(), name: stName.value, grade: stGrade.value, gpa: Number(stGpa.value), attendance: 'حاضر' }); saveState(); renderView(); showToast('تمت إضافة الطالب بنجاح'); }
+  function toggleAttendance(id) { const s = state.students.find(x => x.id === id); if (s) s.attendance = s.attendance === 'حاضر' ? 'غائب' : 'حاضر'; saveState(); renderView(); }
+  function addStaff(e) { e.preventDefault(); state.staff.unshift({ id: Date.now(), name: sfName.value, role: sfRole.value, dept: sfDept.value, status: 'على رأس عمله' }); saveState(); renderView(); showToast('تمت إضافة السجل بنجاح'); }
+  function cycleFacility(id) { const order = ['متاح','محجوز','صيانة']; const f = state.facilities.find(x => x.id === id); if (f) f.status = order[(order.indexOf(f.status)+1)%order.length]; saveState(); renderView(); showToast('تم تحديث حالة المرفق'); }
+  function addLesson(e) { e.preventDefault(); state.lessons.unshift({ id: Date.now(), title: lsTitle.value, subject: lsSubject.value, summary: lsSummary.value, completed: false }); saveState(); renderView(); showToast('تم نشر الدرس للطلبة'); }
+  function toggleLesson(id) { const l = state.lessons.find(x => x.id === id); if (l) l.completed = !l.completed; saveState(); renderView(); }
+  function addAssignment(e) { e.preventDefault(); state.assignments.unshift({ id: Date.now(), title: asTitle.value, subject: asSubject.value, due: asDue.value, submission: '', grade: null }); saveState(); renderView(); showToast('تم إنشاء الواجب'); }
+  function submitAssignment(id) { const a = state.assignments.find(x => x.id === id); a.submission = document.getElementById('sub_'+id).value; saveState(); renderView(); showToast('تم تسليم إجابتك بنجاح'); }
+  function gradeAssignment(id) { const a = state.assignments.find(x => x.id === id); a.grade = Number(document.getElementById('grd_'+id).value); saveState(); renderView(); showToast('تم رصد العلامة'); }
+  function sendMessage(e) { e.preventDefault(); state.messages.unshift({ id: Date.now(), from: roleTitles[currentRole], text: msgText.value }); saveState(); renderView(); showToast('تم إرسال الرسالة'); }
+  function deleteItem(col, id) { state[col] = state[col].filter(x => x.id !== id); saveState(); renderView(); showToast('تم الحذف'); }
 
-  function toggleAttendance(id) {
-    const s = state.students.find(x => x.id === id);
-    if (s) s.attendance = s.attendance === 'حاضر' ? 'غائب' : 'حاضر';
-    saveState(); renderView();
-  }
-
-  function addStaff(e) {
-    e.preventDefault();
-    state.staff.unshift({
-      id: Date.now(), name: sfName.value, role: sfRole.value, dept: sfDept.value, status: 'على رأس عمله'
-    });
-    saveState(); renderView(); showToast('تمت إضافة الموظف');
-  }
-
-  function cycleFacility(id) {
-    const order = ['متاح', 'محجوز', 'صيانة'];
-    const f = state.facilities.find(x => x.id === id);
-    if (f) f.status = order[(order.indexOf(f.status) + 1) % order.length];
-    saveState(); renderView(); showToast('تم تحديث حالة المرفق');
-  }
-
-  function addLesson(e) {
-    e.preventDefault();
-    state.lessons.unshift({
-      id: Date.now(), title: lsTitle.value, subject: lsSubject.value, summary: lsSummary.value, completed: false
-    });
-    saveState(); renderView(); showToast('تم نشر الدرس للطلاب');
-  }
-
-  function toggleLesson(id) {
-    const l = state.lessons.find(x => x.id === id);
-    if (l) l.completed = !l.completed;
-    saveState(); renderView();
-  }
-
-  function addAssignment(e) {
-    e.preventDefault();
-    state.assignments.unshift({
-      id: Date.now(), title: asTitle.value, subject: asSubject.value, due: asDue.value, submission: '', grade: null
-    });
-    saveState(); renderView(); showToast('تم إنشاء الواجب بنجاح');
-  }
-
-  function submitAssignment(id) {
-    const a = state.assignments.find(x => x.id === id);
-    a.submission = document.getElementById('sub_' + id).value;
-    saveState(); renderView(); showToast('تم تسليم إجابتك للمعلم');
-  }
-
-  function gradeAssignment(id) {
-    const a = state.assignments.find(x => x.id === id);
-    a.grade = Number(document.getElementById('grd_' + id).value);
-    saveState(); renderView(); showToast('تم رصد الدرجة بنجاح');
-  }
-
-  function sendMessage(e) {
-    e.preventDefault();
-    const sender = currentRole === 'teacher' ? 'المعلم' : 'الطالب';
-    state.messages.unshift({ id: Date.now(), from: sender, text: msgText.value });
-    saveState(); renderView(); showToast('تم إرسال الرسالة');
-  }
-
-  function deleteItem(collection, id) {
-    state[collection] = state[collection].filter(x => x.id !== id);
-    saveState(); renderView(); showToast('تم الحذف');
-  }
-
-  /* ================= 6. معالجة الملفات ومعاينتها ================= */
   async function handleFiles(fileList) {
-    const category = document.getElementById('fileCategory')?.value || 'عام';
-    const owner = roleTitles[currentRole];
-    for (const file of fileList) {
-      await FileStore.add(file, category, owner);
-    }
-    showToast(`تم رفع ${fileList.length} ملف بنجاح`);
-    renderView();
+    const cat = document.getElementById('fileCategory')?.value || 'عام';
+    for (const file of fileList) await FileStore.add(file, cat, roleTitles[currentRole]);
+    showToast(`تم رفع ${fileList.length} ملف بنجاح`); renderView();
   }
-
   async function previewFile(id) {
-    const files = await FileStore.getAll();
-    const f = files.find(x => x.id === id);
-    if (!f) return;
+    const f = (await FileStore.getAll()).find(x => x.id === id); if (!f) return;
     const url = URL.createObjectURL(f.blob);
     document.getElementById('modalTitle').textContent = f.name;
     const body = document.getElementById('modalBody');
-
-    if (f.type.startsWith('image/')) {
-      body.innerHTML = `<img src="${url}" alt="${f.name}" />`;
-    } else if (f.type === 'application/pdf') {
-      body.innerHTML = `<iframe src="${url}"></iframe>`;
-    } else if (f.type.startsWith('text/')) {
-      const text = await f.blob.text();
-      body.innerHTML = `<pre>${text.replace(/</g, '&lt;')}</pre>`;
-    } else {
-      body.innerHTML = `<p style="margin-bottom:12px">المعاينة المباشرة غير مدعومة لهذا النوع من الملفات.</p>
-                        <a class="btn btn-primary" href="${url}" download="${f.name}">تحميل الملف</a>`;
-    }
+    if (f.type.startsWith('image/')) body.innerHTML = `<img src="${url}" alt="${f.name}" />`;
+    else if (f.type === 'application/pdf') body.innerHTML = `<iframe src="${url}"></iframe>`;
+    else if (f.type.startsWith('text/')) body.innerHTML = `<pre>${(await f.blob.text()).replace(/</g,'&lt;')}</pre>`;
+    else body.innerHTML = `<p style="margin-bottom:12px">المعاينة المباشرة غير مدعومة لهذا النوع.</p><a class="btn btn-primary" href="${url}" download="${f.name}">تحميل الملف</a>`;
     document.getElementById('previewModal').classList.add('open');
   }
-
   async function downloadFile(id) {
-    const files = await FileStore.getAll();
-    const f = files.find(x => x.id === id);
-    if (!f) return;
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(f.blob);
-    a.download = f.name;
-    a.click();
+    const f = (await FileStore.getAll()).find(x => x.id === id); if (!f) return;
+    const a = document.createElement('a'); a.href = URL.createObjectURL(f.blob); a.download = f.name; a.click();
   }
-
-  async function deleteFile(id) {
-    await FileStore.remove(id);
-    showToast('تم حذف الملف');
-    renderView();
-  }
-
-  function closeModal() {
-    document.getElementById('previewModal').classList.remove('open');
-  }
-
+  async function deleteFile(id) { await FileStore.remove(id); showToast('تم حذف الملف'); renderView(); }
+  function closeModal() { document.getElementById('previewModal').classList.remove('open'); }
   function toggleTheme() {
-    const next = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    document.body.setAttribute('data-theme', next);
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeBtn').textContent = isDark ? '🌙 ليلي' : '☀️ نهاري';
   }
+  function resetDemoData() { state = structuredClone(defaultData); saveState(); renderView(); showToast('تمت استعادة البيانات التجريبية'); }
 
-  function resetDemoData() {
-    state = structuredClone(defaultData);
-    saveState();
-    renderView();
-    showToast('تمت استعادة البيانات التجريبية');
-  }
-
-  renderSidebar();
-  renderView();
+  renderSidebar(); renderView();
 </script>
 </body>
 </html>
