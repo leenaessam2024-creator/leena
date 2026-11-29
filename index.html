@@ -1,675 +1,342 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مساق الموارد المفتوحة والمشاع | لينا عصام عبدالرحمن</title>
-    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --primary: #0f766e;
-            --primary-dark: #115e59;
-            --primary-light: #ccfbf1;
-            --green: #16a34a;
-            --amber: #d97706;
-            --amber-bg: #fffbeb;
-            --bg: #f8fafc;
-            --card: #ffffff;
-            --text: #1e293b;
-            --muted: #64748b;
-            --border: #e2e8f0;
-            --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        }
-        [data-theme="dark"] {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --text: #f1f5f9;
-            --muted: #94a3b8;
-            --border: #334155;
-            --amber-bg: #292524;
-            --primary-light: #134e4a;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: 'Tajawal', sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.75;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        /* شريط الأدوات العلوي */
-        .top-bar {
-            background: #020617;
-            color: #fff;
-            padding: 0.7rem 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.75rem;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            border-bottom: 1px solid #1e293b;
-        }
-        .status-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; font-size: 0.85rem; }
-        .badge { padding: 0.2rem 0.7rem; border-radius: 999px; font-weight: 700; font-size: 0.78rem; }
-        .badge-green { background: var(--green); color: #fff; }
-        .badge-amber { background: var(--amber); color: #fff; }
-
-        .toolbar-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .btn {
-            border: none;
-            padding: 0.45rem 0.95rem;
-            border-radius: 6px;
-            font-family: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: opacity 0.2s, transform 0.1s;
-        }
-        .btn:hover { opacity: 0.9; }
-        .btn:active { transform: scale(0.98); }
-        .btn-edit { background: #f59e0b; color: #0f172a; }
-        .btn-save { background: var(--green); color: #fff; display: none; }
-        .btn-theme { background: #334155; color: #fff; }
-        .btn-primary { background: var(--primary); color: #fff; padding: 0.6rem 1.2rem; }
-
-        /* الهيدر */
-        header {
-            background: linear-gradient(135deg, #0f172a 0%, var(--primary-dark) 50%, var(--primary) 100%);
-            color: #fff;
-            padding: 3.5rem 1.5rem;
-            text-align: center;
-        }
-        header h1 { font-size: 2.3rem; font-weight: 800; margin-bottom: 0.6rem; }
-        header p { max-width: 720px; margin: 0 auto; opacity: 0.92; font-size: 1.05rem; }
-        .author-pill {
-            display: inline-block;
-            margin-top: 1.25rem;
-            background: rgba(255, 255, 255, 0.14);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            padding: 0.55rem 1.4rem;
-            border-radius: 12px;
-            font-size: 0.9rem;
-        }
-
-        /* شريط التنقل السريع */
-        nav.quick-nav {
-            background: var(--card);
-            border-bottom: 1px solid var(--border);
-            padding: 0.75rem 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 1.2rem;
-            font-size: 0.92rem;
-            font-weight: 700;
-        }
-        nav.quick-nav a { color: var(--text); text-decoration: none; }
-        nav.quick-nav a:hover { color: var(--primary); }
-
-        .container { max-width: 1020px; margin: 0 auto; padding: 2.5rem 1.5rem; }
-        .section-title {
-            font-size: 1.55rem;
-            color: var(--primary);
-            margin: 2.5rem 0 1.25rem;
-            border-right: 4px solid var(--amber);
-            padding-right: 0.75rem;
-        }
-        .section-title:first-of-type { margin-top: 0; }
-
-        /* صندوق الحقوق المحمي */
-        .attribution-box {
-            background: var(--amber-bg);
-            border: 2px solid var(--amber);
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2.5rem;
-        }
-        .attribution-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 0.75rem;
-        }
-        .attribution-box h2 { color: var(--amber); font-size: 1.2rem; }
-        .citation-text {
-            background: var(--card);
-            border: 1px dashed var(--amber);
-            padding: 0.9rem 1rem;
-            border-radius: 8px;
-            font-size: 0.93rem;
-            margin: 0.75rem 0 1rem;
-        }
-
-        /* مستكشف الصلاحيات الخمس 5Rs */
-        .rs-tabs { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1rem; }
-        .r-tab {
-            background: var(--card);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 0.6rem 1.1rem;
-            border-radius: 8px;
-            font-family: inherit;
-            font-weight: 700;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .r-tab.active, .r-tab:hover {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-        .r-display {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-        }
-        .r-display h3 { color: var(--primary); margin-bottom: 0.4rem; }
-        .r-example {
-            margin-top: 0.75rem;
-            padding: 0.75rem 1rem;
-            background: var(--primary-light);
-            border-radius: 8px;
-            font-size: 0.92rem;
-        }
-
-        /* أداة اختيار الرخصة التفاعلية */
-        .chooser-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.25rem;
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-        }
-        .chooser-q { margin-bottom: 1rem; }
-        .chooser-q label { display: block; font-weight: 700; margin-bottom: 0.4rem; font-size: 0.95rem; }
-        .chooser-q select {
-            width: 100%;
-            padding: 0.55rem;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--bg);
-            color: var(--text);
-            font-family: inherit;
-            font-size: 0.92rem;
-        }
-        .chooser-result {
-            background: var(--bg);
-            border: 2px solid var(--primary);
-            border-radius: 10px;
-            padding: 1.25rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .license-code { font-size: 1.4rem; font-weight: 800; color: var(--primary); margin-bottom: 0.4rem; }
-
-        /* الوحدات الدراسية وشريط التقدم */
-        .progress-wrap {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1rem 1.25rem;
-            margin-bottom: 1.25rem;
-        }
-        .progress-bar-bg {
-            width: 100%;
-            height: 12px;
-            background: var(--border);
-            border-radius: 999px;
-            overflow: hidden;
-            margin-top: 0.5rem;
-        }
-        .progress-bar-fill {
-            height: 100%;
-            width: 0%;
-            background: var(--green);
-            transition: width 0.4s ease;
-        }
-        .unit-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.25rem 1.5rem;
-            margin-bottom: 1rem;
-            box-shadow: var(--shadow);
-        }
-        .unit-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 0.5rem;
-        }
-        .unit-header h3 { color: var(--primary); font-size: 1.15rem; }
-        .unit-check { display: flex; align-items: center; gap: 0.4rem; font-size: 0.85rem; cursor: pointer; font-weight: 700; }
-        .unit-check input { width: 18px; height: 18px; accent-color: var(--green); cursor: pointer; }
-
-        /* الاختبار التفاعلي */
-        .quiz-box {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.5rem;
-            box-shadow: var(--shadow);
-        }
-        .quiz-q { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); }
-        .quiz-q:last-of-type { border-bottom: none; }
-        .quiz-q p { font-weight: 700; margin-bottom: 0.7rem; }
-        .quiz-options { display: grid; gap: 0.5rem; }
-        .quiz-opt {
-            text-align: right;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            color: var(--text);
-            padding: 0.65rem 1rem;
-            border-radius: 8px;
-            font-family: inherit;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .quiz-opt:hover { border-color: var(--primary); }
-        .quiz-opt.correct { background: #dcfce7; border-color: var(--green); color: #14532d; font-weight: 700; }
-        .quiz-opt.wrong { background: #fee2e2; border-color: #ef4444; color: #7f1d1d; }
-        .quiz-feedback { font-size: 0.88rem; margin-top: 0.5rem; font-weight: 700; }
-        .quiz-score {
-            margin-top: 1rem;
-            padding: 1rem;
-            background: var(--primary-light);
-            border-radius: 8px;
-            font-weight: 800;
-            text-align: center;
-            font-size: 1.1rem;
-        }
-
-        /* دليل المستودعات */
-        .repo-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 1rem;
-        }
-        .repo-card {
-            background: var(--card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.2rem;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-        .repo-card h4 { color: var(--primary); margin-bottom: 0.35rem; }
-        .repo-card p { font-size: 0.88rem; color: var(--muted); margin-bottom: 0.8rem; }
-        .repo-card a { color: var(--amber); font-weight: 700; text-decoration: none; font-size: 0.9rem; }
-
-        /* وضع التعديل المباشر */
-        .is-editing [data-editable] {
-            outline: 2px dashed #f59e0b;
-            background: rgba(245, 158, 11, 0.12);
-            padding: 0.2rem 0.4rem;
-            border-radius: 4px;
-        }
-
-        footer {
-            background: #020617;
-            color: #cbd5e1;
-            text-align: center;
-            padding: 2.2rem 1.5rem;
-            font-size: 0.9rem;
-            margin-top: 3rem;
-        }
-        footer a { color: #fbbf24; text-decoration: none; font-weight: 700; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النظام الوطني - نظام لينا - من عابود لكل فلسطين</title>
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
+body{margin:0;background:#F1F5F9;color:#1E293B;padding-bottom:20px}
+.topbar{background:#0A2A5E;color:white;display:flex;justify-content:space-between;align-items:center;padding:0 10px;height:64px;position:sticky;top:0;z-index:99}
+.menu{display:flex;gap:2px;overflow-x:auto}
+.menu a{color:#CBD5E1;text-decoration:none;font-size:11px;font-weight:bold;padding:8px 7px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.menu a.active{background:#F59E0B;color:#111}
+.top-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.top-right b{font-size:12px;display:block;line-height:1.2}
+.top-right span{font-size:10px;color:#CBD5E1}
+.flag{width:40px;height:28px;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.flag div{flex:1}.flag .black{background:#000}.flag .white{background:#fff}.flag .green{background:#009736}
+.container{max-width:960px;margin:auto;padding:12px}
+.card{background:white;border-radius:12px;padding:18px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.card h2{margin:0 0 6px;color:#0A2A5E;font-size:20px}
+.card h3{margin:14px 0 8px;color:#0A2A5E}
+.card p{color:#64748B;font-size:14px;line-height:1.8;margin:0}
+label{font-weight:bold;font-size:13px;color:#334155;display:block;margin-top:12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #CBD5E1;border-radius:8px;margin-top:6px;font-size:14px;background:#F8FAFC}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#EFF6FF;border:1px solid #BFDBFE;border-radius:12px;padding:13px;text-align:center;cursor:pointer}
+.stat b{font-size:18px;color:#0A2A5E;display:block}
+.stat span{font-size:12px;color:#64748B}
+.stat-green{background:#F0FDF4;border-color:#BBF7D0}
+.btn{padding:12px 16px;border:none;border-radius:8px;font-weight:bold;cursor:pointer;font-size:14px;margin-top:10px}
+.btn-yellow{background:#F59E0B;color:#111}.btn-blue{background:#0A2A5E;color:white}.btn-green{background:#16A34A;color:white}.btn-gray{background:#E2E8F0;color:#334155}.btn-red{background:#DC2626;color:white}.btn-pink{background:#DB2777;color:white}.btn-purple{background:#7C3AED;color:white}
+.fileBox{border:2px dashed #CBD5E1;border-radius:12px;padding:14px;text-align:center;margin-top:8px;background:#F8FAFC}
+.q{border:1px solid #E2E8F0;border-radius:10px;padding:12px;margin-top:10px;display:flex;gap:10px}
+.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:bold}
+.badge-green{background:#DCFCE7;color:#166534}.badge-blue{background:#DBEAFE;color:#1E40AF}.badge-yellow{background:#FEF3C7;color:#92400E}.badge-red{background:#FEE2E2;color:#991B1B}
+.hidden{display:none}
+.role{border:2px solid #E2E8F0;border-radius:12px;padding:12px;text-align:center;cursor:pointer;margin-top:8px;font-size:13px}
+.role.active{border-color:#0A2A5E;background:#EFF6FF}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+th,td{border:1px solid #E2E8F0;padding:8px;text-align:center}
+th{background:#0A2A5E;color:white}
+footer{background:#0A2A5E;color:white;padding:18px;text-align:center;font-size:13px}
+footer p{color:#94A3B8;line-height:1.7}
+.progress{height:12px;background:#E2E8F0;border-radius:20px;overflow:hidden;margin-top:8px}
+.progress div{height:100%;background:#16A34A;width:0%}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}.top-right span{display:none}}
+</style>
 </head>
 <body>
+<div class="topbar">
+<div class="menu">
+<a onclick="show('home')" id="m-home" class="active">الرئيسية</a>
+<a onclick="show('palestine')" id="m-palestine">فلسطين</a>
+<a onclick="show('schools')" id="m-schools">مدارس الوطن</a>
+<a onclick="show('resources')" id="m-resources">الموارد</a>
+<a onclick="show('upload')" id="m-upload">رفع مورد</a>
+<a onclick="show('system')" id="m-system">نظام لينا</a>
+<a onclick="show('library')" id="m-library">المكتبة</a>
+<a onclick="show('tawjihi')" id="m-tawjihi">توجيهي</a>
+<a onclick="show('crisis')" id="m-crisis">أزمة وطنية</a>
+<a onclick="show('licenses')" id="m-licenses">التراخيص</a>
+<a onclick="show('register')" id="m-register">تسجيل</a>
+</div>
+<div class="top-right"><div><b>النظام الوطني - فلسطين</b><span>من عابود لكل الوطن</span></div><div class="flag"><div class="black"></div><div class="white"></div><div class="green"></div></div></div>
+</div>
+<div class="container">
 
-<!-- شريط الأدوات -->
-<div class="top-bar">
-    <div class="status-badges">
-        <span class="badge badge-green">✅ قابل للتعديل</span>
-        <span class="badge badge-amber">🔒 حفظ حقوق المؤلفة (CC BY 4.0)</span>
-    </div>
-    <div class="toolbar-actions">
-        <button class="btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙 الوضع الليلي</button>
-        <button class="btn btn-edit" onclick="toggleEdit()" id="toggleEditBtn">✏️ تفعيل التعديل المباشر</button>
-        <button class="btn btn-save" onclick="downloadPage()" id="downloadBtn">💾 تنزيل النسخة المعدلة</button>
-    </div>
+<div id="page-home">
+<div class="card" style="background:linear-gradient(135deg,#0A2A5E,#1E40AF);color:white">
+<h2 style="color:white">🇵🇸 النظام الوطني - نظام لينا - من عابود لكل فلسطين!</h2>
+<p style="color:#DBEAFE">من الخامس حتى الثاني عشر - الضفة + غزة + القدس<br>2,100 مدرسة - 1.1 مليون طالب - 45,000 معلم - 15,000 مورد مفتوح<br>مشروع لينا - طالبة من عابود - لوطنها كله!</p>
+<button class="btn btn-yellow" onclick="show('system')">🚀 ادخل على النظام الوطني</button>
+<button class="btn" style="background:white;color:#0A2A5E" onclick="show('upload')">➕ ارفع مورد وطني</button>
+<button class="btn btn-red" onclick="show('crisis')">🚨 وضع الأزمة الوطني</button>
+<p style="color:#BFDBFE;font-size:12px;margin-top:10px">⭐ نقاط لينا: <span id="ptsTop">0</span> | 📚 دروس: <span id="lessonsTop">0</span> | 💛 شعورك: <span id="moodTop">-</span> | 📅 <span id="todayDate"></span></p>
+<div class="progress" style="background:rgba(255,255,255,.3)"><div id="progBar" style="background:#F59E0B"></div></div>
+</div>
+<div class="grid3">
+<div class="stat stat-green"><b>1,100,000</b><span>طالب - كل الوطن</span></div>
+<div class="stat"><b>2,100</b><span>مدرسة - الضفة + غزة + القدس</span></div>
+<div class="stat"><b>45,000</b><span>معلم - الوطن</span></div>
+<div class="stat"><b>15,000</b><span>مورد وطني مفتوح</span></div>
+<div class="stat"><b>16</b><span>محافظة - جنين لرفح</span></div>
+<div class="stat"><b>96%</b><span>نجاح توجيهي الوطن</span></div>
+</div>
+<div class="card"><h3>🗺️ محافظات فلسطين</h3><div class="grid3">
+<div class="stat" onclick="showGov('رام الله - عابود هنا!')">🏫<b>رام الله</b><span>210 مدرسة | عابود!</span></div>
+<div class="stat" onclick="showGov('نابلس')">🏫<b>نابلس</b><span>220 مدرسة</span></div>
+<div class="stat" onclick="showGov('الخليل')">🏫<b>الخليل</b><span>280 مدرسة</span></div>
+<div class="stat" onclick="showGov('جنين')">🏫<b>جنين</b><span>150 مدرسة</span></div>
+<div class="stat" onclick="showGov('القدس')">🕌<b>القدس</b><span>140 مدرسة | عاصمتنا!</span></div>
+<div class="stat" onclick="showGov('غزة')">🇵🇸<b>قطاع غزة</b><span>550 مدرسة</span></div>
+</div><div id="govMsg" style="margin-top:10px;font-weight:bold;color:#0A2A5E"></div></div>
+<div class="card"><h3>💛 كيف حاسة اليوم يا لينا؟</h3><div class="grid4">
+<div class="stat" onclick="setMood('متحمسة 💪')">💪<b>متحمسة</b></div>
+<div class="stat" onclick="setMood('متوترة 😟')">😟<b>متوترة</b></div>
+<div class="stat" onclick="setMood('واثقة 😎')">😎<b>واثقة</b></div>
+<div class="stat" onclick="setMood('فخورة 🇵🇸')">🇵🇸<b>فخورة</b></div>
+</div><p id="moodMsg" style="color:#16A34A;font-weight:bold;text-align:center;margin-top:8px"></p></div>
+<div class="card"><h3>📰 أخبار الوطن</h3>
+<div class="q"><div>🎉</div><div><b>لينا من عابود تبني النظام الوطني لكل فلسطين!</b> - 2,100 مدرسة، مليون طالب!</div></div>
+<div class="q"><div>📚</div><div><b>المكتبة الوطنية 15,000 مورد مفتوح!</b> - CC BY-SA</div></div>
+<div class="q"><div>🎓</div><div><b>توجيهي الوطن 96% نجاح!</b> - محمد من غزة 99%!</div></div>
+<div class="q"><div>🇵🇸</div><div><b>مدارس غزة تستخدم نظام لينا رغم الأزمة!</b></div></div>
+</div>
+<div class="card" style="border:2px solid #16A34A;background:#F0FDF4"><h3>📜 التراخيص الوطنية</h3><p><b style="color:#111">الدروس: CC BY-SA 4.0</b> - خذ، عدّل، شارك، مجاناً!<br><b style="color:#111">الكود: MIT</b> - خذ كود لينا وطوّره!<br><b style="color:#111">القصص: CC BY 4.0</b></p></div>
+<div class="card"><h3>🏆 لوحة الشرف الوطنية</h3>
+<div class="q"><div>🥇</div><div><b>لينا - عابود، رام الله</b> - صانعة النظام الوطني</div></div>
+<div class="q"><div>🥈</div><div><b>محمد - غزة</b> - 99% توجيهي - بطل غزة!</div></div>
+<div class="q"><div>🥉</div><div><b>سارة - نابلس</b> - 97% توجيهي</div></div>
+<div class="q"><div>⭐</div><div><b>محمد - الخامس، عابود</b> - بطل الصغار</div></div>
+</div>
 </div>
 
-<!-- الهيدر -->
-<header>
-    <h1 data-editable>مساق الموارد المفتوحة والمشاع</h1>
-    <p data-editable>منصة تعليمية تفاعلية مفتوحة المصدر لدراسة ثقافة المشاع المعرفي، رخص المشاع الإبداعي، وتطبيق الصلاحيات الخمس في التعليم الإلكتروني.</p>
-    <div class="author-pill">
-        إعداد: <strong>لينا عصام عبدالرحمن</strong> • بإشراف: <strong>الدكتور محمود حوامدة</strong><br>
-        ماجستير تكنولوجيا التعليم والتعلم الإلكتروني • جامعة القدس المفتوحة
-    </div>
-</header>
+<div id="page-palestine" class="hidden">
+<div class="card"><h2>🗺️ فلسطين - المحافظات - على مستوى الوطن</h2>
+<p><b style="color:#111">دولة فلسطين - العاصمة: القدس</b><br>السكان: 5.5 مليون | الطلاب: 1.1 مليون | المدارس: 2,100</p>
+<table><tr><th>المحافظة</th><th>مدارس</th><th>طلاب</th><th>موارد</th></tr>
+<tr><td>القدس</td><td>140</td><td>85,000</td><td>1,200</td></tr>
+<tr><td>رام الله - عابود هنا!</td><td>210</td><td>95,000</td><td>2,500</td></tr>
+<tr><td>نابلس</td><td>220</td><td>105,000</td><td>1,800</td></tr>
+<tr><td>الخليل</td><td>280</td><td>140,000</td><td>2,000</td></tr>
+<tr><td>جنين</td><td>150</td><td>75,000</td><td>1,100</td></tr>
+<tr><td>طولكرم</td><td>110</td><td>55,000</td><td>800</td></tr>
+<tr><td>قلقيلية</td><td>80</td><td>40,000</td><td>600</td></tr>
+<tr><td>بيت لحم</td><td>120</td><td>60,000</td><td>900</td></tr>
+<tr><td>أريحا</td><td>45</td><td>20,000</td><td>300</td></tr>
+<tr><td>سلفيت</td><td>70</td><td>35,000</td><td>500</td></tr>
+<tr><td>طوباس</td><td>50</td><td>25,000</td><td>400</td></tr>
+<tr><td>قطاع غزة</td><td>550</td><td>350,000</td><td>3,500</td></tr>
+<tr><td><b>الوطن كله</b></td><td><b>2,100</b></td><td><b>1,100,000</b></td><td><b>15,000</b></td></tr></table></div>
+<button class="btn btn-yellow" onclick="show('home')">← رجوع</button>
+</div>
 
-<!-- التنقل السريع -->
-<nav class="quick-nav">
-    <a href="#attribution">الحقوق والإسناد</a>
-    <a href="#five-rs">الصلاحيات الخمس (5Rs)</a>
-    <a href="#chooser">أداة اختيار الرخصة</a>
-    <a href="#units">الوحدات الدراسية</a>
-    <a href="#quiz">اختبر معلوماتك</a>
-    <a href="#repos">مستودعات OER</a>
-</nav>
+<div id="page-schools" class="hidden">
+<div class="card"><h2>🏫 مدارس الوطن</h2>
+<div id="schoolList">
+<div class="q"><div>🏫</div><div><b>مدرسة عابود الثانوية المختلطة</b> - رام الله - 550 طالب - من 5 لـ 12 - <b style="color:#16A34A">مدرسة لينا!</b></div></div>
+<div class="q"><div>🏫</div><div><b>مدرسة نابلس الثانوية</b> - نابلس - 800 طالب</div></div>
+<div class="q"><div>🏫</div><div><b>مدرسة الخليل الثانوية</b> - الخليل - 900 طالب</div></div>
+<div class="q"><div>🏫</div><div><b>مدرسة غزة الثانوية</b> - غزة - 1,200 طالب</div></div>
+<div class="q"><div>🏫</div><div><b>مدرسة القدس الثانوية</b> - القدس - 700 طالب</div></div>
+<div class="q"><div>🏫</div><div><b>مدرسة جنين الثانوية</b> - جنين - 600 طالب</div></div>
+</div>
+<button class="btn btn-green" onclick="alert('تم اضافة مدرستك للنظام الوطني!')">➕ أضف مدرستك</button></div>
+<button class="btn btn-yellow" onclick="show('home')">← رجوع</button>
+</div>
 
-<main class="container">
+<div id="page-resources" class="hidden">
+<div class="card"><h2>📚 الموارد الوطنية المفتوحة</h2>
+<div class="q"><div>📖</div><div><b>ملخص إنجليزي توجيهي</b> - أ. سارة، عابود | CC BY-SA | 1,200 تحميل<br><button class="btn btn-blue" style="padding:6px 12px" onclick="alert('تم تحميل الملخص!')">تحميل 📥</button></div></div>
+<div class="q"><div>🧮</div><div><b>ألعاب رياضيات - الخامس</b> - أ. محمد، عابود | CC BY<br><button class="btn btn-blue" style="padding:6px 12px" onclick="alert('تم تحميل الألعاب!')">تحميل 📥</button></div></div>
+<div class="q"><div>🇵🇸</div><div><b>قصة: أطفال غزة يتعلمون</b> - طلاب غزة | CC BY | 2,000 تحميل<br><button class="btn btn-blue" style="padding:6px 12px" onclick="alert('تم تحميل القصة!')">تحميل 📥</button></div></div>
+<div class="q"><div>🕌</div><div><b>تاريخ القدس - التاسع</b> - أ. أحمد، القدس | CC BY-SA<br><button class="btn btn-blue" style="padding:6px 12px" onclick="alert('تم تحميل الدرس!')">تحميل 📥</button></div></div>
+<div class="q"><div>💻</div><div><b>كود نظام لينا الوطني</b> - لينا | MIT | 5,000 تحميل<br><button class="btn btn-blue" style="padding:6px 12px" onclick="alert('تم تحميل الكود!')">تحميل 💻</button></div></div>
+</div>
+<button class="btn btn-yellow" onclick="show('home')">← رجوع</button>
+</div>
 
-    <!-- 1. قسم الحقوق المحمي -->
-    <section id="attribution" class="attribution-box">
-        <div class="attribution-header">
-            <h2>🔒 حقوق صاحبة العمل الأصلي وشروط التعديل (CC BY 4.0)</h2>
-            <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank">
-                <img src="https://licensebuttons.net/l/by/4.0/88x31.png" alt="CC BY 4.0">
-            </a>
-        </div>
-        <p style="font-size: 0.94rem;">
-            هذا المساق <strong>قابل للتعديل والترجمة والمزج</strong> بحرية، بشرط الحفاظ على الحق الأدبي لصاحبة العمل الأصلي وذكر المصدر عند إعادة النشر:
-        </p>
-        <div class="citation-text" id="citationText">
-            «مساق الموارد المفتوحة والمشاع» من إعداد لينا عصام عبدالرحمن، وبإشراف الدكتور محمود حوامدة (ماجستير تكنولوجيا التعليم والتعلم الإلكتروني - جامعة القدس المفتوحة)، مرخص بموجب رخصة المشاع الإبداعي: نسب المصنف 4.0 دولي (CC BY 4.0).
-        </div>
-        <button class="btn btn-primary" onclick="copyAttribution()" id="copyBtn">📋 نسخ صيغة الإسناد</button>
-    </section>
+<div id="page-upload" class="hidden">
+<div class="card"><h2>➕ رفع مورد وطني مفتوح - لكل فلسطين!</h2>
+<label>عنوان المورد الوطني *</label><input id="resTitle" placeholder="مثال: ملخص إنجليزي توجيهي - لكل فلسطين">
+<div class="grid2">
+<div><label>المحافظة *</label><select id="resGov"><option>رام الله والبيرة - عابود</option><option>القدس</option><option>نابلس</option><option>الخليل</option><option>جنين</option><option>غزة</option><option>خانيونس</option><option>رفح</option><option>كل الوطن - لكل فلسطين!</option></select></div>
+<div><label>المدرسة *</label><input placeholder="مدرسة عابود الثانوية المختلطة"></div>
+</div>
+<div class="grid2">
+<div><label>الصف *</label><select id="resClass"><option>الصف الخامس</option><option>الصف السادس</option><option>الصف السابع</option><option>الصف الثامن</option><option>الصف التاسع</option><option>الصف العاشر</option><option>الصف الحادي عشر</option><option selected>الصف الثاني عشر - توجيهي</option><option>كل الصفوف - من 5 لـ 12</option></select></div>
+<div><label>المادة *</label><select><option>إنجليزي</option><option>رياضيات</option><option>فيزياء</option><option>عربي</option><option>تاريخ فلسطين</option><option>أخرى</option></select></div>
+</div>
+<div class="grid2">
+<div><label>حالة النشر</label><select><option>منشور وطني - الكل بفلسطين بيشوفه</option><option>مسودة</option><option>بانتظار موافقة المديرية</option></select></div>
+<div><label>نوع المخرج</label><select><option>درس</option><option>نشاط تفاعلي - يرسل علامة</option><option>امتحان وطني</option><option>لعبة</option><option>قصة وطنية</option><option>فيديو</option></select></div>
+</div>
+<label>وصف المورد</label><textarea placeholder="اكتبي شو فيه الدرس..."></textarea>
+<label>الترخيص الوطني المفتوح *</label>
+<select id="resLicense"><option value="CC BY-SA 4.0">CC BY-SA 4.0 - خذ، عدّل، شارك - لكل فلسطين (موصى به!)</option><option value="CC BY 4.0">CC BY 4.0 - خذ، عدّل، شارك</option><option value="CC BY-NC 4.0">CC BY-NC 4.0 - مجاناً، ممنوع البيع</option><option value="MIT">MIT - للكود الوطني</option></select>
+<div style="margin-top:10px;font-size:13px"><input type="checkbox" id="sendGrade" style="width:auto"> <b>كيف أجعل نشاطي يرسل العلامة؟</b> - نشاط تفاعلي يرسل العلامة تلقائياً (HTML فقط)<br><input type="checkbox" checked style="width:auto"> أوافق على نشره بترخيص مفتوح لكل الوطن</div>
+<label>ملف المورد - Choose File</label>
+<div class="fileBox"><b>اسحبي ملفك هون، أو اختاري ملف</b><br><span style="font-size:12px;color:#64748B">HTML, PDF, Word, PowerPoint, Excel, MP4 - الحد الأقصى 50 ميجابايت.</span><input type="file" id="fileInput" style="border:none;background:none"><p id="fileName" style="color:#16A34A;font-weight:bold"></p></div>
+<button class="btn btn-green" onclick="publishResource()">✅ انشر المورد الوطني الآن!</button>
+<p id="publishMsg" style="color:#16A34A;font-weight:bold;margin-top:10px"></p><div id="myResources"></div>
+</div>
+</div>
 
-    <!-- 2. مستكشف الصلاحيات الخمس التفاعلي -->
-    <h2 id="five-rs" class="section-title">مستكشف الصلاحيات الخمس للموارد المفتوحة (5Rs)</h2>
-    <div class="rs-tabs">
-        <button class="r-tab active" onclick="showR(0, this)">1. الاحتفاظ (Retain)</button>
-        <button class="r-tab" onclick="showR(1, this)">2. إعادة الاستخدام (Reuse)</button>
-        <button class="r-tab" onclick="showR(2, this)">3. المراجعة (Revise)</button>
-        <button class="r-tab" onclick="showR(3, this)">4. المزج (Remix)</button>
-        <button class="r-tab" onclick="showR(4, this)">5. إعادة التوزيع (Redistribute)</button>
-    </div>
-    <div class="r-display" id="rDisplay">
-        <h3>1. الاحتفاظ (Retain)</h3>
-        <p>الحق في عمل نسخ من المحتوى وامتلاكها والتحكم فيها بشكل دائم (مثل التنزيل والتخزين الشخصي على جهازك أو السحابة).</p>
-        <div class="r-example"><strong>مثال تطبيقي:</strong> تنزيل هذا المساق من GitHub والاحتفاظ بنسخة منه على حاسوبك لاستخدامها دون إنترنت.</div>
-    </div>
+<div id="page-system" class="hidden">
+<div id="loginBox">
+<div class="card"><h2>💖 نظام لينا الوطني - دخول - لكل فلسطين!</h2>
+<input id="userName" value="لينا" placeholder="اسمك الكامل...">
+<label>محافظتك</label>
+<select id="userGov"><option>رام الله والبيرة - عابود</option><option>القدس</option><option>نابلس</option><option>الخليل</option><option>جنين</option><option>طولكرم</option><option>قلقيلية</option><option>بيت لحم</option><option>أريحا</option><option>سلفيت</option><option>طوباس</option><option>غزة</option><option>خانيونس</option><option>رفح</option></select>
+<label>مدرستك</label><input id="userSchool" value="مدرسة عابود الثانوية المختلطة">
+<label>صفك - من الخامس للـ 12</label>
+<select id="userClass"><option>الصف الخامس</option><option>الصف السادس</option><option>الصف السابع</option><option>الصف الثامن</option><option>الصف التاسع</option><option>الصف العاشر</option><option>الصف الحادي عشر</option><option selected>الصف الثاني عشر - توجيهي</option></select>
+<label>دورك</label>
+<div class="role" onclick="setRole('student',this)">👧 <b>طالبة / طالب</b> - أتعلم، ألعب، أطمن أهلي</div>
+<div class="role" onclick="setRole('teacher',this)">👩‍🏫 <b>معلمة / معلم</b> - أرفع درس وطني، أتابع طلابي</div>
+<div class="role" onclick="setRole('parent',this)">👨‍👩‍👧 <b>أهل</b> - أشوف ابني</div>
+<div class="role" onclick="setRole('admin',this)">👨‍💼 <b>مدير / مديرية / وزارة</b> - أشوف الوطن كله!</div>
+<button class="btn btn-yellow" onclick="enterSystem()">دخول على النظام الوطني 💖🇵🇸</button>
+</div>
+</div>
+<div id="studentBox" class="hidden">
+<div class="card" style="border:2px solid #DB2777"><h3>💖 لوحة الطالبة الوطنية - <span class="uname">لينا</span> | <span class="ugov"></span> | <span class="uschool"></span> | <span class="uclass"></span> | ⭐ <span id="stuPts">0</span></h3>
+<div id="lessonsBox"></div>
+<div class="q"><div>🇵🇸</div><div><b>أصدقاء من الوطن!</b><br>أحمد من غزة، سارة من نابلس، مريم من الخليل، عمر من القدس<br><button class="btn btn-purple" onclick="alert('أنا أحمد من غزة! نظام لينا ساعدني أتعلم رغم الأزمة!')">احكي مع أحمد من غزة 💬</button></div></div>
+<div class="q"><div>💬</div><div><b>رفيقي - احكي إنجليزي بدون خوف</b><br><input id="chatIn" placeholder="I am Lina from Aboud, Palestine!"><button class="btn btn-pink" onclick="sendChat()">ابعت 💬 +10</button><div id="chatBox"></div></div></div>
+<div class="q"><div>👨‍👩‍👧</div><div><b>طمني أهلي</b><br><button class="btn btn-green" onclick="shareParent()">ابعت لأهلي: أنا بخير! 💚</button></div></div>
+</div>
+<div class="card"><h3>🧮 تحدي رياضيات وطني</h3><p id="mQ" style="font-size:22px;font-weight:bold;text-align:center;color:#DB2777">12 + 8 = ؟</p><div id="mOpts" style="text-align:center"></div><p id="mRes" style="text-align:center;font-weight:bold"></p></div>
+</div>
+<div id="teacherBox" class="hidden">
+<div class="card" style="border:2px solid #16A34A"><h3>👩‍🏫 لوحة المعلمة الوطنية - <span class="uname"></span></h3>
+<div class="q"><div>💖</div><div><b>لينا - عابود</b> - حضرت ✅ - صانعة النظام الوطني!</div></div>
+<div class="q"><div>👦</div><div><b>أحمد - غزة</b> - حضر أونلاين ✅ - يحتاج دعم!</div></div>
+<div class="q"><div>👧</div><div><b>سارة - نابلس</b> - حضرت ✅ - متفوقة!</div></div>
+</div>
+<div class="card"><h3>📤 ابعتي درس وطني</h3><textarea id="tLesson" placeholder="اكتبي درس وطني..."></textarea><button class="btn btn-green" onclick="addLesson()">انشر لكل فلسطين! 📚</button><div id="tList"></div></div>
+</div>
+<div id="parentBox" class="hidden">
+<div class="card" style="border:2px solid #2563EB"><h3>👨‍👩‍👧 لوحة الأهل - لينا</h3>
+<div style="background:#DCFCE7;padding:14px;border-radius:12px;text-align:center"><b style="color:#166534">✅ لينا اليوم بخير!</b><br>جمعت <span id="pPts">0</span> نقطة! الوطن فخور فيها!</div>
+<div class="q"><div>📚</div><div>لينا درست، حكت إنجليزي، وتواصلت مع طلاب غزة ونابلس!</div></div>
+<div class="q"><div>📊</div><div>علامات لينا: إنجليزي 95، رياضيات 90</div></div>
+<button class="btn btn-green" onclick="alert('تم ارسال شكر للمعلمة!')">ابعت شكر ❤️</button>
+</div>
+</div>
+<div id="adminBox" class="hidden">
+<div class="card" style="border:2px solid #DC2626"><h3>👨‍💼 لوحة الإدارة الوطنية - الوطن كله!</h3>
+<table><tr><th>المحافظة</th><th>مدارس</th><th>طلاب</th><th>حالة</th></tr><tr><td>رام الله - عابود</td><td>210</td><td>95,000</td><td>✅ مفتوحة</td></tr><tr><td>غزة</td><td>550</td><td>200,000 أونلاين</td><td>🚨 أزمة - أونلاين!</td></tr><tr><td>القدس</td><td>140</td><td>85,000</td><td>✅ مفتوحة</td></tr><tr><td><b>الوطن كله</b></td><td><b>2,100</b></td><td><b>1,100,000</b></td><td><b>مفتوحة!</b></td></tr></table>
+<button class="btn btn-red" onclick="crisisMode()">🚨 فعّل وضع الأزمة الوطني!</button>
+<p id="crisisMsg" style="color:#DC2626;font-weight:bold"></p><div id="crisisBannerBox"></div>
+</div>
+</div>
+<button class="btn btn-gray" onclick="logout()" id="logoutBtn" style="display:none">🚪 خروج</button>
+</div>
 
-    <!-- 3. أداة اختيار رخصة المشاع الإبداعي -->
-    <h2 id="chooser" class="section-title">أداة اختيار رخصة المشاع الإبداعي التفاعلية</h2>
-    <div class="chooser-grid">
-        <div>
-            <div class="chooser-q">
-                <label for="qCommercial">1. هل تسمح بالاستخدام التجاري لعملك؟</label>
-                <select id="qCommercial" onchange="updateLicense()">
-                    <option value="yes">نعم، أسمح بالاستخدام التجاري</option>
-                    <option value="no">لا، للاستخدام غير التجاري فقط (NC)</option>
-                </select>
-            </div>
-            <div class="chooser-q">
-                <label for="qAdapt">2. هل تسمح للآخرين بتعديل عملك وتطويره؟</label>
-                <select id="qAdapt" onchange="updateLicense()">
-                    <option value="yes">نعم، أسمح بالتعديل بحرية</option>
-                    <option value="sa">نعم، بشرط مشاركة التعديل بنفس الرخصة (SA)</option>
-                    <option value="no">لا، يمنع التعديل أو الاشتقاق (ND)</option>
-                </select>
-            </div>
-        </div>
-        <div class="chooser-result">
-            <div style="font-size: 0.85rem; color: var(--muted);">الرخصة المناسبة لعملك:</div>
-            <div class="license-code" id="resCode">CC BY 4.0</div>
-            <div id="resName" style="font-weight: 700; margin-bottom: 0.4rem;">نسب المصنف 4.0 دولي</div>
-            <p id="resDesc" style="font-size: 0.9rem; color: var(--muted);">تسمح للآخرين بالنسخ والتعديل والتوزيع لأي غرض (حتى التجاري) بشرط نسب العمل إليك.</p>
-            <div id="resOer" style="margin-top: 0.6rem; font-size: 0.85rem; font-weight: 700; color: var(--green);">✅ متوافقة تماماً مع معايير الموارد التعليمية المفتوحة (OER).</div>
-        </div>
-    </div>
+<div id="page-library" class="hidden">
+<div class="card"><h2>📚 المكتبة الوطنية المفتوحة</h2>
+<div class="q"><div>📖</div><div><b>ملخص إنجليزي توجيهي - لكل الوطن</b> - 1,200 تحميل<br><button class="btn btn-blue" onclick="alert('تم تحميل الملخص!')">تحميل 📥</button></div></div>
+<div class="q"><div>📖</div><div><b>تاريخ فلسطين - من القدس لكل الوطن</b> - 2,500 تحميل<br><button class="btn btn-blue" onclick="alert('تم تحميل الدرس!')">تحميل 📥</button></div></div>
+<div class="q"><div>📖</div><div><b>قصص أطفال غزة</b> - 3,000 تحميل<br><button class="btn btn-blue" onclick="alert('تم تحميل القصص!')">تحميل 📥</button></div></div>
+</div>
+<div class="card" style="background:#F0FDF4"><h3>📱 تعلم نقال وطني - بدون نت!</h3><p>✅ بيشتغل بدون نت - حتى في غزة!<br>✅ حجم صغير - 2 ميجا<br>✅ لكل الوطن!</p><button class="btn btn-green" onclick="alert('تم حفظ دروس الوطن على تلفونك!')">💾 احفظ دروس الوطن بدون نت</button></div>
+</div>
 
-    <!-- 4. الوحدات الدراسية ومتتبع التقدم -->
-    <h2 id="units" class="section-title">الوحدات الدراسية ومتتبع الإنجاز</h2>
-    <div class="progress-wrap">
-        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 0.95rem;">
-            <span>نسبة إنجازك في المساق:</span>
-            <span id="progressText">0% (0 من 4 وحدات)</span>
-        </div>
-        <div class="progress-bar-bg">
-            <div class="progress-bar-fill" id="progressFill"></div>
-        </div>
-    </div>
+<div id="page-tawjihi" class="hidden">
+<div class="card"><h2>🎓 توجيهي الوطن - لكل فلسطين!</h2>
+<div class="q"><div>📚</div><div><b>خطة توجيهي الوطن:</b><br>إنجليزي 30 د، رياضيات 30 د، فيزياء 30 د - مع استراحات!</div></div>
+<div class="q"><div>📊</div><div><b>نتائج توجيهي الوطن:</b><br>96% نجاح - محمد غزة 99%، أحمد عابود 98%، سارة نابلس 97%</div></div>
+<div class="q"><div>🇵🇸</div><div><b>رسالة لطلاب غزة:</b> انتو أبطال! الوطن كله معكم!</div></div>
+<button class="btn btn-pink" onclick="alert('يلا يا لينا! ابدأي!')">ابدأي يا لينا 🎓💖</button>
+</div>
+</div>
 
-    <div class="unit-card">
-        <div class="unit-header">
-            <h3 data-editable>الوحدة 1: مدخل إلى الموارد المفتوحة والمشاع المعرفي</h3>
-            <label class="unit-check"><input type="checkbox" class="unit-cb" onchange="updateProgress()"> مكتمل</label>
-        </div>
-        <p data-editable>تعريف الموارد التعليمية المفتوحة (OER)، الفلسفة الكامنة وراء المشاع، وأثرها في تحقيق العدالة التعليمية وتقليل تكلفة التعليم.</p>
-    </div>
+<div id="page-crisis" class="hidden">
+<div class="card" style="border:3px solid #DC2626;background:#FEF2F2"><h2>🚨 وضع الأزمة الوطني - على مستوى الوطن!</h2>
+<p><b style="color:#111">عندما تُغلق المدارس، لا يُغلق التعليم!</b><br>نظام لينا يفتح كل مدارس الوطن أونلاين، من جنين لرفح!</p>
+<div class="q"><div>✅</div><div><b>الضفة:</b> 1,550 مدرسة مفتوحة أونلاين</div></div>
+<div class="q"><div>✅</div><div><b>غزة:</b> 550 مدرسة مفتوحة أونلاين رغم الأزمة!</div></div>
+<div class="q"><div>✅</div><div><b>القدس:</b> 140 مدرسة مفتوحة أونلاين</div></div>
+<button class="btn btn-red" onclick="crisisMode()">🚨 فعّل وضع الأزمة الوطني الآن!</button>
+<p id="crisisMsg2" style="color:#DC2626;font-weight:bold"></p>
+</div>
+</div>
 
-    <div class="unit-card">
-        <div class="unit-header">
-            <h3 data-editable>الوحدة 2: الملكية الفكرية ورخص المشاع الإبداعي</h3>
-            <label class="unit-check"><input type="checkbox" class="unit-cb" onchange="updateProgress()"> مكتمل</label>
-        </div>
-        <p data-editable>الفرق بين حقوق النشر التقليدية (All Rights Reserved) والملك العام، وشرح عملي لعناصر الرخص الأربع (BY, SA, NC, ND).</p>
-    </div>
+<div id="page-licenses" class="hidden">
+<div class="card" style="border:2px solid #16A34A"><h2>📜 التراخيص الوطنية المفتوحة</h2>
+<p><b>الدروس الوطنية: CC BY-SA 4.0</b> - خذ، عدّل، شارك، مجاناً! لكل فلسطين!<br><b>الكود الوطني: MIT</b> - خذ كود لينا وطوّره!<br><b>القصص: CC BY 4.0</b><br><br><b>لماذا وطنياً؟</b><br>لأن العلم حق لكل طفل فلسطيني، من جنين لرفح!<br>مدرسة بغزة بتقدر تستخدم درس من عابود مجاناً!</p>
+<button class="btn btn-green" onclick="alert('تم تحميل كل دروس الوطن مجاناً!')">📥 حمّل دروس الوطن مجاناً</button>
+</div>
+</div>
 
-    <div class="unit-card">
-        <div class="unit-header">
-            <h3 data-editable>الوحدة 3: البحث، التقييم، والتوطين الثقافي</h3>
-            <label class="unit-check"><input type="checkbox" class="unit-cb" onchange="updateProgress()"> مكتمل</label>
-        </div>
-        <p data-editable>مهارات البحث في مستودعات OER العالمية، تطبيق معايير الجودة التربوية، وتكييف الموارد الأجنبية بما يناسب السياق العربي.</p>
-    </div>
+<div id="page-register" class="hidden">
+<div class="card"><h2>📝 سجل طالب جديد - على مستوى الوطن</h2>
+<input id="sName" placeholder="اسم الطالب الكامل...">
+<select><option>رام الله والبيرة</option><option>القدس</option><option>نابلس</option><option>الخليل</option><option>جنين</option><option>غزة</option><option>خانيونس</option><option>رفح</option></select>
+<input placeholder="اسم مدرستك...">
+<select><option>الصف الخامس</option><option>الصف السادس</option><option>الصف السابع</option><option>الصف الثامن</option><option>الصف التاسع</option><option>الصف العاشر</option><option>الصف الحادي عشر</option><option>الصف الثاني عشر - توجيهي</option></select>
+<input placeholder="رقم تلفون الأهل...">
+<button class="btn btn-green" onclick="regStudent()">سجل في النظام الوطني ✅🇵🇸</button>
+<p id="regMsg" style="color:#16A34A;font-weight:bold;margin-top:8px"></p>
+</div>
+<div class="card"><h3>📞 تواصل وطني</h3><p><b>النظام الوطني - من عابود لكل فلسطين</b><br>📍 عابود، رام الله - نقطة البداية<br>🇵🇸 فلسطين - من النهر للبحر!</p><textarea placeholder="اكتب رسالتك للوطن..."></textarea><button class="btn btn-blue" onclick="alert('تم ارسال رسالتك! الوطن كله سمعك!')">ابعت رسالة للوطن 📩🇵🇸</button></div>
+</div>
 
-    <div class="unit-card">
-        <div class="unit-header">
-            <h3 data-editable>الوحدة 4: التصميم التشاركي والنشر عبر GitHub</h3>
-            <label class="unit-check"><input type="checkbox" class="unit-cb" onchange="updateProgress()"> مكتمل</label>
-        </div>
-        <p data-editable>تطبيق عملي لإنشاء مورد تعليمي مفتوح، ترخيصه، واستضافته مجاناً عبر GitHub Pages مع إتاحة التعديل المسؤول.</p>
-    </div>
-
-    <!-- 5. الاختبار التفاعلي -->
-    <h2 id="quiz" class="section-title">اختبر معلوماتك (تقييم ذاتي فوري)</h2>
-    <div class="quiz-box">
-        <div class="quiz-q" data-answer="1">
-            <p>1. أي من الرموز التالية في رخص المشاع الإبداعي يمنع التعديل على العمل؟</p>
-            <div class="quiz-options">
-                <button class="quiz-opt" onclick="checkAnswer(this, 0)">أ) BY (نسب المصنف)</button>
-                <button class="quiz-opt" onclick="checkAnswer(this, 1)">ب) ND (منع الاشتقاق)</button>
-                <button class="quiz-opt" onclick="checkAnswer(this, 2)">ج) SA (الترخيص بالمثل)</button>
-            </div>
-            <div class="quiz-feedback"></div>
-        </div>
-
-        <div class="quiz-q" data-answer="2">
-            <p>2. ما هي الصلاحية التي تتيح لك دمج موردين مفتوحين لإنتاج مورد تعليمي جديد؟</p>
-            <div class="quiz-options">
-                <button class="quiz-opt" onclick="checkAnswer(this, 0)">أ) الاحتفاظ (Retain)</button>
-                <button class="quiz-opt" onclick="checkAnswer(this, 1)">ب) إعادة التوزيع (Redistribute)</button>
-                <button class="quiz-opt" onclick="checkAnswer(this, 2)">ج) المزج (Remix)</button>
-            </div>
-            <div class="quiz-feedback"></div>
-        </div>
-
-        <div class="quiz-q" data-answer="0">
-            <p>3. ما هو الشرط المشترك والإلزامي في جميع رخص المشاع الإبداعي الست؟</p>
-            <div class="quiz-options">
-                <button class="quiz-opt" onclick="checkAnswer(this, 0)">أ) نسب المصنف لصاحبه الأصلي (BY)</button>
-                <button class="quiz-opt" onclick="checkAnswer(this, 1)">ب) عدم الاستخدام التجاري (NC)</button>
-                <button class="quiz-opt" onclick="checkAnswer(this, 2)">ج) الترخيص بالمثل (SA)</button>
-            </div>
-            <div class="quiz-feedback"></div>
-        </div>
-
-        <div class="quiz-score" id="quizScore">النتيجة: 0 من 3</div>
-    </div>
-
-    <!-- 6. دليل المستودعات -->
-    <h2 id="repos" class="section-title">مستودعات ومصادر مفتوحة موصى بها</h2>
-    <div class="repo-grid">
-        <div class="repo-card">
-            <div>
-                <h4>OER Commons</h4>
-                <p>أكبر مكتبة رقمية عالمية تضم آلاف المناهج وخطط الدروس المفتوحة.</p>
-            </div>
-            <a href="https://oercommons.org/" target="_blank">زيارة المستودع ↗</a>
-        </div>
-        <div class="repo-card">
-            <div>
-                <h4>منصة شمس (SHMS)</h4>
-                <p>الشبكة السعودية للموارد التعليمية المفتوحة باللغة العربية.</p>
-            </div>
-            <a href="https://shms.sa/" target="_blank">زيارة المنصة ↗</a>
-        </div>
-        <div class="repo-card">
-            <div>
-                <h4>Creative Commons</h4>
-                <p>الموقع الرسمي لمنظمة المشاع الإبداعي وأداة البحث عن الصور والملفات المفتوحة.</p>
-            </div>
-            <a href="https://creativecommons.org/" target="_blank">زيارة الموقع ↗</a>
-        </div>
-        <div class="repo-card">
-            <div>
-                <h4>MIT OpenCourseWare</h4>
-                <p>مساقات جامعية مفتوحة بالكامل من معهد ماساتشوستس للتكنولوجيا.</p>
-            </div>
-            <a href="https://ocw.mit.edu/" target="_blank">زيارة المستودع ↗</a>
-        </div>
-    </div>
-
-</main>
-
-<!-- التذييل المحمي -->
-<footer>
-    <p><strong>إعداد:</strong> لينا عصام عبدالرحمن | <strong>بإشراف:</strong> الدكتور محمود حوامدة</p>
-    <p style="margin-top: 0.3rem;">ماجستير تكنولوجيا التعليم والتعلم الإلكتروني — جامعة القدس المفتوحة © 2026</p>
-    <p style="margin-top: 0.5rem;">
-        مرخص بموجب <a href="https://creativecommons.org/licenses/by/4.0/deed.ar" target="_blank">رخصة المشاع الإبداعي: نسب المصنف 4.0 دولي (CC BY 4.0)</a> — قابل للتعديل مع حفظ حقوق المؤلفة.
-    </p>
-</footer>
-
+</div>
+<footer><b>النظام الوطني - نظام لينا - من عابود لكل فلسطين 🇵🇸</b><p>من الخامس حتى الثاني عشر - الضفة + غزة + القدس<br>2,100 مدرسة - 1.1 مليون طالب - 15,000 مورد مفتوح<br>الدروس: CC BY-SA 4.0 | الكود: MIT<br>© 2026 فلسطين - جميع الموارد مفتوحة ومجانية - علم لا ينطفئ!</p></footer>
 <script>
-    // 1. الوضع الليلي والنهاري
-    function toggleTheme() {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
-        document.getElementById('themeBtn').textContent = isDark ? '🌙 الوضع الليلي' : '☀️ الوضع النهاري';
-        localStorage.setItem('oer_theme', isDark ? 'light' : 'dark');
-    }
-    if (localStorage.getItem('oer_theme') === 'dark') toggleTheme();
-
-    // 2. التعديل المباشر والتنزيل
-    let editing = false;
-    function toggleEdit() {
-        editing = !editing;
-        document.body.classList.toggle('is-editing', editing);
-        document.querySelectorAll('[data-editable]').forEach(el => el.contentEditable = editing);
-        document.getElementById('toggleEditBtn').textContent = editing ? '✅ إنهاء التعديل' : '✏️ تفعيل التعديل المباشر';
-        document.getElementById('downloadBtn').style.display = editing ? 'inline-block' : 'none';
-    }
-    function downloadPage() {
-        toggleEdit();
-        const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-        const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
-        const link = document.createElement('a');
-        link.href = URL.createObjectURL(blob);
-        link.download = 'index.html';
-        link.click();
-    }
-
-    // 3. نسخ صيغة الإسناد
-    function copyAttribution() {
-        const text = document.getElementById('citationText').innerText;
-        navigator.clipboard.writeText(text).then(() => {
-            const btn = document.getElementById('copyBtn');
-            btn.textContent = '✅ تم نسخ صيغة الإسناد';
-            setTimeout(() => btn.textContent = '📋 نسخ صيغة الإسناد', 2000);
-        });
-    }
-
-    // 4. مستكشف الصلاحيات الخمس 5Rs
-    const fiveRsData = [
-        { title: '1. الاحتفاظ (Retain)', desc: 'الحق في عمل نسخ من المحتوى وامتلاكها والتحكم فيها بشكل دائم (مثل التنزيل والتخزين الشخصي).', ex: 'تنزيل هذا المساق من GitHub والاحتفاظ بنسخة منه على حاسوبك لاستخدامها دون إنترنت.' },
-        { title: '2. إعادة الاستخدام (Reuse)', desc: 'الحق في استخدام المحتوى بطرق متعددة ومتنوعة دون قيود (في الصف، في مجموعة دراسية، أو في فيديو تعليمي).', ex: 'استخدام شرائح عرض مفتوحة من جامعة أخرى داخل محاضرتك الجامعية.' },
-        { title: '3. المراجعة (Revise)', desc: 'الحق في تعديل المحتوى وتكييفه وترجمته وتحديثه ليناسب احتياجات طلابك.', ex: 'ترجمة كتاب علمي مفتوح إلى اللغة العربية وإضافة أمثلة من البيئة الفلسطينية.' },
-        { title: '4. المزج (Remix)', desc: 'الحق في دمج المحتوى الأصلي مع محتوى مفتوح آخر لإنتاج عمل تعليمي جديد ومبتكر.', ex: 'دمج مقاطع فيديو تعليمية مفتوحة مع نصوص وتمارين تفاعلية لبناء وحدة دراسية جديدة.' },
-        { title: '5. إعادة التوزيع (Redistribute)', desc: 'الحق في مشاركة النسخ الأصلية أو النسخ التي قمت بمراجعتها ومزجها مع الآخرين.', ex: 'رفع نسختك المعدلة من هذا المساق على GitHub ليستخدمها طلاب ومعلمون آخرون.' }
-    ];
-    function showR(index, btn) {
-        document.querySelectorAll('.r-tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const item = fiveRsData[index];
-        document.getElementById('rDisplay').innerHTML = `
-            <h3>${item.title}</h3>
-            <p>${item.desc}</p>
-            <div class="r-example"><strong>مثال تطبيقي:</strong> ${item.ex}</div>
-        `;
-    }
-
-    // 5. أداة اختيار الرخصة التفاعلية
-    function updateLicense() {
-        const comm = document.getElementById('qCommercial').value;
-        const adapt = document.getElementById('qAdapt').value;
-        let code = 'CC BY', name = 'نسب المصنف', desc = 'تسمح للآخرين بالنسخ والتعديل والتوزيع لأي غرض بشرط نسب العمل إليك.', oer = true;
-
-        if (comm === 'no') { code += '-NC'; name += ' - غير تجاري'; }
-        if (adapt === 'sa') { code += '-SA'; name += ' - الترخيص بالمثل'; }
-        if (adapt === 'no') { code += '-ND'; name += ' - منع الاشتقاق'; oer = false; }
-
-        if (code === 'CC BY-SA') desc = 'تسمح بالتعديل والاستخدام التجاري، بشرط نسب العمل ومشاركة النسخ المعدلة بنفس الرخصة.';
-        if (code === 'CC BY-ND') desc = 'تسمح بالمشاركة والاستخدام التجاري للعمل كما هو دون أي تعديل، مع نسب العمل إليك.';
-        if (code === 'CC BY-NC') desc = 'تسمح بالتعديل والمشاركة للأغراض غير التجارية فقط، مع نسب العمل إليك.';
-        if (code === 'CC BY-NC-SA') desc = 'تسمح بالتعديل للأغراض غير التجارية فقط، مع نسب العمل ومشاركته بنفس الرخصة.';
-        if (code === 'CC BY-NC-ND') desc = 'أكثر الرخص تقييداً؛ تسمح بالتنزيل والمشاركة فقط دون تعديل ودون استخدام تجاري.';
-
-        document.getElementById('resCode').textContent = code + ' 4.0';
-        document.getElementById('resName').textContent = name + ' 4.0 دولي';
-        document.getElementById('resDesc').textContent = desc;
-        const oerEl = document.getElementById('resOer');
-        oerEl.textContent = oer ? '✅ متوافقة مع معايير الموارد التعليمية المفتوحة (OER).' : '⚠️ لا تُعد مورداً تعليمياً مفتوحاً كاملاً لأنها تمنع التعديل (ND).';
-        oerEl.style.color = oer ? 'var(--green)' : '#d97706';
-    }
-
-    // 6. متتبع التقدم في الوحدات
-    function updateProgress() {
-        const cbs = document.querySelectorAll('.unit-cb');
-        const checked = Array.from(cbs).filter(c => c.checked).length;
-        const pct = Math.round((checked / cbs.length) * 100);
-        document.getElementById('progressFill').style.width = pct + '%';
-        document.getElementById('progressText').textContent = `${pct}% (${checked} من ${cbs.length} وحدات)`;
-        localStorage.setItem('oer_progress', JSON.stringify(Array.from(cbs).map(c => c.checked)));
-    }
-    const savedProg = JSON.parse(localStorage.getItem('oer_progress') || '[]');
-    document.querySelectorAll('.unit-cb').forEach((cb, i) => { if (savedProg[i]) cb.checked = true; });
-    updateProgress();
-
-    // 7. الاختبار التفاعلي
-    let score = 0;
-    function checkAnswer(btn, choice) {
-        const qDiv = btn.closest('.quiz-q');
-        if (qDiv.dataset.answered) return;
-        qDiv.dataset.answered = 'true';
-        const correct = parseInt(qDiv.dataset.answer);
-        const fb = qDiv.querySelector('.quiz-feedback');
-
-        if (choice === correct) {
-            btn.classList.add('correct');
-            fb.textContent = '✅ إجابة صحيحة! أحسنت.';
-            fb.style.color = 'var(--green)';
-            score++;
-        } else {
-            btn.classList.add('wrong');
-            qDiv.querySelectorAll('.quiz-opt')[correct].classList.add('correct');
-            fb.textContent = '❌ إجابة غير صحيحة؛ تم تمييز الإجابة الصحيحة باللون الأخضر.';
-            fb.style.color = '#ef4444';
-        }
-        document.getElementById('quizScore').textContent = `النتيجة: ${score} من 3`;
-    }
+var points=0, lessons=0, role="student", mq=0;
+document.getElementById("todayDate").innerText=new Date().toLocaleDateString("ar-EG",{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+function show(id){
+var pages=["home","palestine","schools","resources","upload","system","library","tawjihi","crisis","licenses","register"];
+for(var i=0;i<pages.length;i++){var el=document.getElementById("page-"+pages[i]);if(el)el.classList.add("hidden");}
+document.getElementById("page-"+id).classList.remove("hidden");
+document.querySelectorAll('.menu a').forEach(function(a){a.classList.remove('active')});
+var m=document.getElementById("m-"+id);if(m)m.classList.add("active");
+window.scrollTo(0,0);
+}
+function update(){document.getElementById("ptsTop").innerText=points;document.getElementById("lessonsTop").innerText=lessons;var sp=document.getElementById("stuPts");if(sp)sp.innerText=points;document.getElementById("pPts").innerText=points;document.getElementById("progBar").style.width=Math.min(100,points)+"%";}
+function setMood(m){document.getElementById("moodTop").innerText=m;document.getElementById("moodMsg").innerText="شكراً يا لينا! الوطن كله معك!";points+=5;update();}
+function setRole(r,el){role=r;document.querySelectorAll(".role").forEach(function(e){e.classList.remove("active")});el.classList.add("active");}
+function showGov(g){document.getElementById("govMsg").innerText="محافظة "+g+" - مدارسها كلها على نظام لينا الوطني! 📚🇵🇸";}
+function enterSystem(){
+var n=document.getElementById("userName").value||"لينا";
+var gov=document.getElementById("userGov").value;
+var sch=document.getElementById("userSchool").value||"مدرسة عابود";
+var c=document.getElementById("userClass").value;
+document.querySelectorAll(".uname").forEach(function(e){e.innerText=n});
+document.querySelectorAll(".ugov").forEach(function(e){e.innerText=gov});
+document.querySelectorAll(".uschool").forEach(function(e){e.innerText=sch});
+document.querySelectorAll(".uclass").forEach(function(e){e.innerText=c});
+["loginBox","studentBox","teacherBox","parentBox","adminBox"].forEach(function(id){document.getElementById(id).classList.add("hidden");});
+if(role==="student")document.getElementById("studentBox").classList.remove("hidden");
+if(role==="teacher")document.getElementById("teacherBox").classList.remove("hidden");
+if(role==="parent")document.getElementById("parentBox").classList.remove("hidden");
+if(role==="admin")document.getElementById("adminBox").classList.remove("hidden");
+document.getElementById("logoutBtn").style.display="block";
+var L="";
+if(c.indexOf("الخامس")>-1||c.indexOf("السادس")>-1){L='<div class="q"><div>📖</div><div><b>إنجليزي:</b> I am Lina from Palestine! <button class="btn btn-yellow" onclick="doLesson(\'انجليزي\')">افتح +10</button></div></div><div class="q"><div>🧮</div><div><b>رياضيات:</b> 5+5 <button class="btn btn-yellow" onclick="doLesson(\'رياضيات\')">العب +15</button></div></div><div class="q"><div>🇵🇸</div><div><b>تاريخ فلسطين:</b> القدس عاصمتنا! <button class="btn btn-yellow" onclick="doLesson(\'تاريخ\')">اقرأ +10</button></div></div>';}
+else if(c.indexOf("الثاني عشر")>-1){L='<div class="q"><div>📖</div><div><b>إنجليزي توجيهي:</b> Essay - My Palestine <button class="btn btn-yellow" onclick="doLesson(\'انجليزي توجيهي\')">افتح +10</button></div></div><div class="q"><div>🧮</div><div><b>رياضيات توجيهي</b> <button class="btn btn-yellow" onclick="doLesson(\'رياضيات\')">العب +15</button></div></div><div class="q"><div>⚗️</div><div><b>فيزياء:</b> نيوتن <button class="btn btn-yellow" onclick="doLesson(\'فيزياء\')">افتح +10</button></div></div>';}
+else{L='<div class="q"><div>📖</div><div><b>إنجليزي:</b> My School in Palestine <button class="btn btn-yellow" onclick="doLesson(\'انجليزي\')">افتح +10</button></div></div><div class="q"><div>🧮</div><div><b>رياضيات</b> <button class="btn btn-yellow" onclick="doLesson(\'رياضيات\')">العب +15</button></div></div><div class="q"><div>🇵🇸</div><div><b>جغرافيا فلسطين:</b> من جنين لرفح <button class="btn btn-yellow" onclick="doLesson(\'جغرافيا\')">افتح +10</button></div></div>';}
+document.getElementById("lessonsBox").innerHTML=L;nextMath();alert("أهلاً يا "+n+" في النظام الوطني! "+gov+" - "+sch+" - "+c);
+}
+function logout(){document.getElementById("loginBox").classList.remove("hidden");["studentBox","teacherBox","parentBox","adminBox"].forEach(function(id){document.getElementById(id).classList.add("hidden")});document.getElementById("logoutBtn").style.display="none";}
+function doLesson(t){lessons++;points+=10;update();alert("برافو يا لينا! خلصتي "+t+"! +10");}
+function sendChat(){var v=document.getElementById("chatIn").value;if(!v)return alert("اكتبي شي");document.getElementById("chatBox").innerHTML+='<div class="q">🧑 لينا: '+v+'</div><div class="q">🤖 رفيقي: Great Lina! Palestine is proud of you!</div>';document.getElementById("chatIn").value="";points+=10;update();}
+function addLesson(){var v=document.getElementById("tLesson").value;if(!v)return alert("اكتبي الدرس");document.getElementById("tList").innerHTML+='<div class="q">👩‍🏫 '+v+' - تم النشر كمورد وطني!</div>';document.getElementById("tLesson").value="";alert("تم نشر الدرس الوطني!");}
+function nextMath(){var a=Math.floor(Math.random()*15)+5;var b=Math.floor(Math.random()*10)+2;mq=a+b;document.getElementById("mQ").innerText=a+" + "+b+" = ؟";var h="";[mq,mq+1,mq-1].sort(function(){return Math.random()-0.5}).forEach(function(o){h+='<button class="btn btn-blue" onclick="ansMath('+o+')">'+o+'</button> ';});document.getElementById("mOpts").innerHTML=h;document.getElementById("mRes").innerText="";}
+function ansMath(a){if(a===mq){points+=15;update();document.getElementById("mRes").innerText="صح! +15 🎉";nextMath();}else{document.getElementById("mRes").innerText="حاولي مرة تانية!";}}
+function crisisMode(){document.getElementById("sysState").innerText="أزمة وطنية - مفتوحة!";var cm=document.getElementById("crisisMsg");if(cm)cm.innerText="تم تفعيل وضع الأزمة الوطني! كل فلسطين مفتوحة أونلاين! 1.1 مليون طالب يتعلمون!";var cb=document.getElementById("crisisBannerBox");if(cb)cb.innerHTML='<div style="background:#7F1D1D;color:white;padding:12px;border-radius:12px;text-align:center;font-weight:bold;margin-top:10px">🚨 وضع الأزمة الوطني مفعل - كل فلسطين مفتوحة!</div>';var cm2=document.getElementById("crisisMsg2");if(cm2)cm2.innerText="تم تفعيل وضع الأزمة الوطني! كل فلسطين مفتوحة!";alert("تم تفعيل وضع الأزمة الوطني! كل فلسطين مفتوحة! 🇵🇸");}
+function shareParent(){var t="أنا لينا من عابود، بخير! تعلمت "+lessons+" دروس، وجمعت "+points+" نقطة!";if(navigator.share)navigator.share({text:t});else alert("تم نسخ رسالة لينا!");}
+function publishResource(){var t=document.getElementById("resTitle").value||"مورد وطني جديد";var gov=document.getElementById("resGov").value;var lic=document.getElementById("resLicense").value;var grade=document.getElementById("sendGrade").checked ? " - يرسل العلامة ✅" : "";document.getElementById("publishMsg").innerText="تم نشر المورد الوطني: "+t+" - "+gov+" - ترخيص: "+lic+" 🎉 - لكل فلسطين!";document.getElementById("myResources").innerHTML+='<div class="q"><div>📖</div><div><b>'+t+'</b> - '+gov+grade+'<br><span style="font-size:12px">ترخيص: '+lic+'</span></div></div>';alert("مبروك يا لينا! تم نشر موردك الوطني! "+lic);}
+function regStudent(){var n=document.getElementById("sName").value;if(!n)return alert("اكتبي اسم الطالب");document.getElementById("regMsg").innerText="أهلاً يا "+n+"! تم تسجيلك في النظام الوطني! 🎉🇵🇸 - رقمك: PAL-2026-"+Math.floor(Math.random()*10000);alert("تم تسجيل "+n+" في النظام الوطني!");}
+document.getElementById("fileInput").addEventListener("change",function(){if(this.files.length>0)document.getElementById("fileName").innerText="تم اختيار الملف: "+this.files[0].name+" ✅";});
+nextMath(); update();
 </script>
-
 </body>
 </html>
